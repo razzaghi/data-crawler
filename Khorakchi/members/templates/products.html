@@ -3,13 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/static/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/static/css/bootstrap.rtl.min.css" />
     <title>Products</title>
   </head>
   <body>
     <div class="container p-5 mt-4">
-      <h1>نتایج جستجو</h1>
+      <h1>نتایج جستجو</h1><br /><br />
+      <form action="" method="get">
+  <select class="form-select mb-3" name="filter_by">
+    <option value="" {% if not filter_by %}selected{% endif %}>فیلتر نتایج بر اساس</option>
+    <option value="price" {% if filter_by == "price" %}selected{% endif %}>قیمت</option>
+    <option value="rate" {% if filter_by == "rate" %}selected{% endif %}>امتیاز غذا</option>
+    <option value="restaurant__rate" {% if filter_by == "restaurant__rate" %}selected{% endif %}>امتیاز رستوران</option>
+</select>
+
+<select class="form-select mb-3" name="sort_order">
+    <option value="asc" {% if not sort_order%}selected{% endif %}>ترتیب نمایش</option>
+    <option value="asc" {% if sort_order == "asc" %}selected{% endif %}>صعودی</option>
+    <option value="desc" {% if sort_order == "desc" %}selected{% endif %}>نزولی</option>
+</select>
+        <input type="hidden" name="food" value="{{ food }}" />
+        <input type="hidden" name="city" value="{{ city }}" />
+        <button class="btn btn-primary w-100 mb-2" type="submit">اعمال فیلتر</button>
+      </form>
+      <form method="get">
+       <input type="hidden" name="food" value="{{ food }}">
+      <input type="hidden" name="city" value="{{ city }}">
+      <button class="btn btn-danger w-100" type="submit">حذف فیلتر</button>
+      </form>
       <div class="row" style="margin-top: 25px;">
         {% for product in products %}
           <div class="col-md-4">
@@ -22,6 +43,7 @@
               <div class="card-body">
                 <h5 class="card-title">{{ product.title }}</h5>
                 <p class="card-text">{{ product.price }} تومان</p>
+                <p class="card-text">{{ product.rate }} امتیاز</p>
                 <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-primary">جزئیات بیشتر</a>
               </div>
             </div>
@@ -33,18 +55,18 @@
       <ul class="pagination justify-content-center" style="margin-top: 50px;">
         {% if products.has_previous %}
           <li class="page-item">
-            <a class="page-link" href="?food={{ food }}&city={{ city }}&page={{ products.previous_page_number }}">Previous</a>
+            <a class="page-link" href="?food={{ food }}&city={{ city }}&filter_by={{ filter_by }}&sort_order={{ sort_order }}&page={{ products.previous_page_number }}">Previous</a>
           </li>
         {% endif %}
         {% for num in products.paginator.page_range %}
           <li class="page-item {% if products.number == num %}active{% endif %}">
-            <a class="page-link" href="?food={{ food }}&city={{ city }}&page={{ num }}">{{ num }}</a>
+            <a class="page-link" href="?food={{ food }}&city={{ city }}&filter_by={{ filter_by }}&sort_order={{ sort_order }}&page={{ num }}">{{ num }}</a>
           </li>
         {% endfor %}
 
         {% if products.has_next %}
           <li class="page-item">
-            <a class="page-link" href="?food={{ food }}&city={{ city }}&page={{ products.next_page_number }}">Next</a>
+           <a class="page-link" href="?food={{ food }}&city={{ city }}&filter_by={{ filter_by }}&sort_order={{ sort_order }}&page={{ products.next_page_number }}">Next</a>
           </li>
         {% endif %}
       </ul>
