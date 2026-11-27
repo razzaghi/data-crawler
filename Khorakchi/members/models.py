@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class City(models.Model):
     id = models.BigAutoField(primary_key=True)
     source_id = models.PositiveIntegerField(unique=True)
@@ -22,7 +23,7 @@ class Restaurant(models.Model):
     title = models.CharField(max_length=255)
     address = models.TextField(blank=True)
     city = models.ForeignKey(City, on_delete=models.PROTECT, related_name="restaurants")
-    rate = models.DecimalField(max_digits=3, decimal_places=2)
+    rate = models.DecimalField(max_digits=3, decimal_places=1, blank=True)
     menu_url = models.URLField(max_length=500)
     is_open = models.BooleanField(default=False)
     establishment = models.CharField(max_length=50)
@@ -43,7 +44,9 @@ class MenuItem(models.Model):
     image_url = models.URLField(max_length=1000, blank=True)
     price = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
-    rate = models.FloatField(null=True, blank=True)
+    rate = models.DecimalField(max_digits=3, decimal_places=1, blank=True)
+    category_title = models.CharField(max_length=100, blank=True)
+    food_url = models.URLField(max_length=500, blank=True)
     restaurant = models.ForeignKey(
         Restaurant, on_delete=models.CASCADE, related_name="menu_items"
     )
