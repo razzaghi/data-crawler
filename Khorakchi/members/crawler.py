@@ -127,6 +127,8 @@ async def get_restaurant_menu(session, restaurant):
                     "is_active": variation["active"],
                     "rate": variation.get("rate", product.get("rate")),
                     "image_url": image_url,
+                    "food_url": f"https://snappfood.ir/restaurant/menu/{restaurant.vendor_code}/product/{product['title']}-p{product["alias"]}/",
+                    "category_title": product.get("menuCategoryTitle", ""),
                 }
 
                 all_foods.append(food_item)
@@ -142,9 +144,6 @@ async def save_restaurant_menu(session, restaurant):
             return
 
         for food in foods:
-            if not foods:
-                print(f"Empty menu: {restaurant.title}")
-                return
             await MenuItem.objects.aupdate_or_create(
                 source_alias=food["source_alias"],
                 restaurant=restaurant,
@@ -155,6 +154,8 @@ async def save_restaurant_menu(session, restaurant):
                     "is_active": food["is_active"],
                     "rate": food["rate"],
                     "image_url": food["image_url"],
+                    "category_title": food["category_title"],
+                    "food_url": food["food_url"],
                 },
             )
     except aiohttp.ClientResponseError as e:
