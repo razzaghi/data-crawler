@@ -1,21 +1,49 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 
 from .models import City, MenuItem
 
 
 def search_view(request):
+    city = request.COOKIES.get("city")
+
+    if city and City.objects.filter(code=city).exists():
+        return render(request, "search.html")
+
     cities = City.objects.all().order_by("rank")
-    return render(request, "search.html", {"cities": cities})
+    return render(request, "select_city.html", {"cities": cities})
+
+
+def set_city_view(request):
+    if request.method == "POST":
+        city_code = request.POST.get("city")
+
+        city = get_object_or_404(City, code=city_code)
+
+        response = redirect("search")
+        response.set_cookie(
+            "city",
+            city.code,
+            max_age=60 * 60 * 24 * 30,
+            httponly=True,
+            samesite="Lax",
+        )
+
+        return response
+    return redirect("search")
+
 
 def product_view(request):
     food = request.GET.get("food", "").strip()
-    city = request.GET.get("city", "")
+    city = request.COOKIES.get("city")
+
+    if not city or not City.objects.filter(code=city).exists():
+        return redirect("search")
 
     filter_by = request.GET.get("filter_by", "")
     sort_order = request.GET.get("sort_order", "")
     if filter_by == "reset":
-          filter_by = ""
+        filter_by = ""
     filter_type_list = ("price", "rate", "restaurant__rate")
     sort_order_list = ("asc", "desc")
     products = MenuItem.objects.filter(
@@ -45,7 +73,8 @@ def product_view(request):
             "sort_order": sort_order,
         },
     )
-    
+
+
 def product_detail_view(request, product_id):
     product = get_object_or_404(
         MenuItem.objects.select_related("restaurant", "restaurant__city"),
