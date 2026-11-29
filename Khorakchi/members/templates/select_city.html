@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/bootstrap.rtl.min.css">
+    <title>select-city</title>
+</head>
+<body>
+    <div class="container p-5" style="margin-top: 250px;">
+        <form action="{% url 'set_city' %}" method="post">
+            {% csrf_token %}
+
+            <select class="form-select mb-3" name="city" required>
+                <option value="">انتخاب شهر</option>
+                {% for city in cities %}
+                    <option value="{{ city.code }}">{{ city.title }}</option>
+                {% endfor %}
+            </select>
+
+            <input class="btn btn-primary w-100" type="submit" value="ثبت شهر">
+        </form>
+    </div>
+</body>
+</html>
