@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترب فود</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.rtl.min.css' %}">
+   <link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/header.css' %}">
+<link rel="stylesheet" href="{% static 'css/footer.css' %}">
+</head>
+
+<body>
+
+    {% include "includes/header.html" %}
+
+    <main class="container">
+
+        <form class="search-form">
+            <input type="text" name="food-search" placeholder="جستجوی غذا...">
+            <button type="submit">جستجو کن</button>
+        </form>
+
+        <div class="food-categories">
+            <h1 class="section-title">دسته بندی های غذا</h1>
+
+            <div class="food-card-list">
+                <div class="food-card">
+                    <img src="{% static 'images/pizza.jpg' %}" alt="پیتزا">
+                    <span>پیتزا</span>
+                </div>
+
+                <div class="food-card">
+                    <img src="{% static 'images/burger.jpg' %}" alt="برگر">
+                    <span>برگر</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="food-section">
+            <h1 class="section-title">اطراف من</h1>
+
+            <div class="food-slider">
+                <div class="food-slider-track">
+
+                    <div class="food-slide">
+                        <div class="card restaurant-card h-100">
+                            <img src="{% static 'images/burger.jpg' %}" class="card-img-top" alt="برگر مخصوص">
+
+                            <div class="card-body">
+                                <h5 class="card-title">برگر مخصوص</h5>
+                                <p class="restaurant-name">رستوران برگرلند</p>
+
+                                <div class="card-info">
+                                    <span class="food-price">۲۸۰٬۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴٫۸</span>
+                                </div>
+
+                                <a href="#" class="btn details-btn">جزئیات بیشتر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-slide">
+                        <div class="card restaurant-card h-100">
+                            <img src="{% static 'images/pizza.jpg' %}" class="card-img-top" alt="پیتزا">
+
+                            <div class="card-body">
+                                <h5 class="card-title">پیتزا مخصوص</h5>
+                                <p class="restaurant-name">پیتزا پارادایس</p>
+
+                                <div class="card-info">
+                                    <span class="food-price">۳۲۰٬۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴٫۶</span>
+                                </div>
+
+                                <a href="#" class="btn details-btn">جزئیات بیشتر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-slide">
+                        <div class="card restaurant-card h-100">
+                            <img src="{% static 'images/kebab.jpg' %}" class="card-img-top" alt="کباب">
+
+                            <div class="card-body">
+                                <h5 class="card-title">کباب کوبیده</h5>
+                                <p class="restaurant-name">رستوران سنتی</p>
+
+                                <div class="card-info">
+                                    <span class="food-price">۲۴۰٬۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴٫۷</span>
+                                </div>
+
+                                <a href="#" class="btn details-btn">جزئیات بیشتر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-slide">
+                        <div class="card restaurant-card h-100">
+                            <img src="{% static 'images/fried-chicken.jpg' %}" class="card-img-top" alt="مرغ سوخاری">
+
+                            <div class="card-body">
+                                <h5 class="card-title">مرغ سوخاری</h5>
+                                <p class="restaurant-name">رستوران چیکن</p>
+
+                                <div class="card-info">
+                                    <span class="food-price">۲۹۰٬۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴٫۹</span>
+                                </div>
+
+                                <a href="#" class="btn details-btn">جزئیات بیشتر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="food-section">
+            <h1 class="section-title">پرسفارش ترین ها</h1>
+
+            <div class="food-slider">
+                <div class="food-slider-track">
+
+                    <div class="food-slide">
+                        <div class="card restaurant-card h-100">
+                            <img src="{% static 'images/fried-chicken.jpg' %}" class="card-img-top" alt="مرغ سوخاری">
+
+                            <div class="card-body">
+                                <h5 class="card-title">مرغ سوخاری</h5>
+                                <p class="restaurant-name">رستوران چیکن</p>
+
+                                <div class="card-info">
+                                    <span class="food-price">۲۹۰٬۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴٫۹</span>
+                                </div>
+
+                                <a href="#" class="btn details-btn">جزئیات بیشتر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-slide">
+                        <div class="card restaurant-card h-100">
+                            <img src="{% static 'images/pasta.jpg' %}" class="card-img-top" alt="پاستا">
+
+                            <div class="card-body">
+                                <h5 class="card-title">پاستا آلفردو</h5>
+                                <p class="restaurant-name">رستوران ایتالیایی</p>
+
+                                <div class="card-info">
+                                    <span class="food-price">۲۶۰٬۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴٫۸</span>
+                                </div>
+
+                                <a href="#" class="btn details-btn">جزئیات بیشتر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-slide">
+                        <div class="card restaurant-card h-100">
+                            <img src="{% static 'images/sandwich.jpg' %}" class="card-img-top" alt="ساندویچ">
+
+                            <div class="card-body">
+                                <h5 class="card-title">ساندویچ ویژه</h5>
+                                <p class="restaurant-name">فست فود تک</p>
+
+                                <div class="card-info">
+                                    <span class="food-price">۱۸۰٬۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴٫۷</span>
+                                </div>
+
+                                <a href="#" class="btn details-btn">جزئیات بیشتر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-slide">
+                        <div class="card restaurant-card h-100">
+                            <img src="{% static 'images/burger.jpg' %}" class="card-img-top" alt="برگر">
+
+                            <div class="card-body">
+                                <h5 class="card-title">برگر ویژه</h5>
+                                <p class="restaurant-name">برگرلند</p>
+
+                                <div class="card-info">
+                                    <span class="food-price">۲۵۰٬۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴٫۸</span>
+                                </div>
+
+                                <a href="#" class="btn details-btn">جزئیات بیشتر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    {% include "includes/footer.html" %}
+
+</body>
+</html>
