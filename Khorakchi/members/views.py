@@ -42,13 +42,27 @@ def product_view(request):
 
     filter_by = request.GET.get("filter_by", "")
     sort_order = request.GET.get("sort_order", "")
+    category = request.GET.get("category", "")
+
     if filter_by == "reset":
         filter_by = ""
     filter_type_list = ("price", "rate", "restaurant__rate")
     sort_order_list = ("asc", "desc")
     products = MenuItem.objects.filter(
-        is_active=True, title__icontains=food, restaurant__city__code=city
+        is_active=True, restaurant__city__code=city
     ).select_related("restaurant", "restaurant__city")
+    categories = (
+        MenuItem.objects.filter(is_active=True, restaurant__city__code=city)
+        .exclude(category_title="")
+        .values_list("category_title", flat=True)
+        .distinct()
+        .order_by("category_title")
+    )
+
+    if category:
+        products = products.filter(category_title=category)
+    else:
+        products = products.filter(title__icontains=food)
     if filter_by in filter_type_list and sort_order in sort_order_list:
         sort_field = filter_by
         if sort_order == "desc":
@@ -71,6 +85,8 @@ def product_view(request):
             "city": city,
             "filter_by": filter_by,
             "sort_order": sort_order,
+            "categories": categories,
+            "selected_category": category,
         },
     )
 
@@ -82,3 +98,9 @@ def product_detail_view(request, product_id):
         is_active=True,
     )
     return render(request, "product_detail.html", {"product": product})
+def home_view(request):
+    return render(request, "home.html")
+def food_search_view(request):
+    return render(request, "food_search.html")
+def food_detail_view(request):
+    return render(request, "food_detail.html")
