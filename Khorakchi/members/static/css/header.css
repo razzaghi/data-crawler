@@ -1,0 +1,91 @@
+@font-face {
+    font-family: "Lahzeh";
+    src: url("../fonts/Lahzeh-Black.ttf") format("truetype");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Peyda";
+    src: url("../fonts/Peyda-Medium.ttf") format("truetype");
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "AbarLow";
+    src: url("../fonts/AbarLow-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.header .container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.header-city {
+    grid-column: 1;
+    justify-self: start;
+}
+
+.header-logo {
+    grid-column: 2;
+    justify-self: center;
+}
+
+.title {
+    font-family: "Lahzeh", sans-serif;
+    font-size: 28px;
+    margin: 5px 0;
+    color: #C46608;
+    text-align: center;
+}
+
+.header-city select {
+    color: #F59E0B;
+    padding: 12px 20px 12px 45px;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    font-family: "AbarLow", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("../images/chevron-down.svg");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    background-size: 12px;
+    field-sizing: content;
+}
+
+.header-city select:focus {
+    outline: none;
+    border-color: #F59E0B;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.header-city select option {
+    background-color: #F9FAFB;
+    color: #555555;
+}
+
+.header-city select option:checked {
+    background-color: #E5E7EB;
+    color: #333333;
+}
+
+.header-city select:hover {
+    background-color: #FFF7ED;
+    border-color: #C46608;
+    color: #C46608;
+}
