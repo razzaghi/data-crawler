@@ -1,0 +1,168 @@
+@font-face {
+    font-family: "Peyda";
+    src: url("../fonts/Peyda-Medium.ttf") format("truetype");
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "AbarLow";
+    src: url("../fonts/AbarLow-Regular.woff") format("woff");
+    font-weight: 400;
+}
+
+.food-page {
+    direction: rtl;
+    padding-top: 25px;
+    padding-bottom: 40px;
+}
+
+.food-box {
+    margin-bottom: 25px;
+    padding: 25px;
+    border: 1px solid #E5E5E5;
+    border-radius: 16px;
+    background-color: #FFFFFF;
+}
+
+.food-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+}
+
+.food-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.food-title {
+    margin: 0 0 18px;
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.food-description {
+    margin: 0;
+    color: #777777;
+    font-family: "AbarLow", sans-serif;
+    font-size: 15px;
+    line-height: 2.2;
+}
+
+.food-image {
+    flex: 0 0 380px;
+    overflow: hidden;
+    border-radius: 14px;
+    isolation: isolate;
+}
+
+.food-image img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.food-image:hover img {
+    transform: scale(1.1);
+}
+
+.sellers-title {
+    margin: 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #EEEEEE;
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.seller-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.seller-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.seller-name {
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.seller-action {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.seller-price {
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.order-button {
+    padding: 11px 24px;
+    border-radius: 10px;
+    background-color: #C46608;
+    color: #FFFFFF;
+    font-family: "Peyda", sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color .3s ease;
+}
+
+.order-button:hover {
+    background-color: #A95306;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+    .food-box {
+        padding: 18px;
+    }
+
+    .food-detail {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .food-image {
+        flex: none;
+    }
+
+    .food-image img {
+        height: 220px;
+    }
+
+    .food-title {
+        font-size: 20px;
+    }
+
+    .seller-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .seller-action {
+        justify-content: space-between;
+        gap: 12px;
+    }
+}
