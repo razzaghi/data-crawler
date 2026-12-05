@@ -1,0 +1,379 @@
+@font-face {
+    font-family: "Lahzeh";
+    src: url("../fonts/Lahzeh-Black.ttf") format("truetype");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Peyda";
+    src: url("../fonts/Peyda-Medium.ttf") format("truetype");
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "AbarLow";
+    src: url("../fonts/AbarLow-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+}
+
+.header {
+    position: static;
+}
+
+.search-section {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin: 0;
+    padding: 15px 0;
+    background-color: #FFFFFF;
+}
+
+.search-form {
+    display: flex;
+    align-items: stretch;
+    direction: rtl;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    font-family: "Peyda", sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .3s ease;
+}
+
+.search-form input[type="text"]:focus {
+    border-color: #C46608;
+}
+
+.search-button {
+    padding: 0 28px;
+    border: none;
+    border-radius: 12px;
+    background-color: #C46608;
+    color: #FFFFFF;
+    font-family: "Peyda", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color .3s ease;
+}
+
+.search-button:hover,
+.apply-filter:hover {
+    background-color: #A95306;
+}
+
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-family: "Peyda", sans-serif;
+}
+
+.filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border: 1px solid #F0D8C1;
+    border-radius: 9px;
+    background-color: #FFF8F1;
+    color: #A95306;
+    font-family: "Peyda", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.filter-tag:hover {
+    background-color: #FCEBDD;
+}
+
+.filter-tag span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+main .search-layout {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 25px;
+    direction: rtl;
+    width: 100%;
+    margin-top: 25px;
+}
+
+main .filter-sidebar {
+    flex: 0 0 260px;
+    width: 260px;
+    min-width: 260px;
+    box-sizing: border-box;
+    padding: 20px;
+    border: 1px solid #E5E5E5;
+    border-radius: 16px;
+    background-color: #FFFFFF;
+    font-family: "Peyda", sans-serif;
+}
+
+.filter-title {
+    margin: 0 0 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #EEEEEE;
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.filter-group {
+    padding: 15px 0;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-group input {
+    width: 15px;
+    height: 15px;
+    accent-color: #C46608;
+    cursor: pointer;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin: 13px 24px 0;
+}
+
+.filter-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #777777;
+    font-family: "Peyda", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.filter-group:has(.filter-label input[type="checkbox"]:not(:checked)) .filter-options {
+    opacity: .4;
+    pointer-events: none;
+}
+
+.filter-group:has(.filter-label input[type="checkbox"]:checked) .filter-options {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.open-filter {
+    border-bottom: none;
+}
+
+.open-filter .filter-label {
+    font-weight: 500;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.filter-buttons button,
+.filter-buttons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 10px;
+    font-family: "Peyda", sans-serif;
+    font-size: 14px;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color .3s ease;
+}
+
+.apply-filter {
+    background-color: #C46608;
+    color: #FFFFFF;
+}
+
+.clear-filter {
+    background-color: #F3F3F3;
+    color: #555555;
+}
+
+.clear-filter:hover,
+.clear-filter:focus,
+.clear-filter:active {
+    background-color: #E8E8E8;
+    color: #555555;
+}
+
+main .search-results {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.results-header {
+    margin-bottom: 22px;
+}
+
+.results-header h2 {
+    margin: 0;
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.restaurant-card {
+    border: 1px solid #E5E5E5;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .10);
+}
+
+.restaurant-card .card-img-top {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.restaurant-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.restaurant-card .card-body {
+    padding: 18px;
+    font-family: "Peyda", sans-serif;
+}
+
+.restaurant-card .card-title {
+    margin-bottom: 8px;
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.restaurant-name {
+    margin-bottom: 16px;
+    color: #777777;
+    font-family: "AbarLow", sans-serif;
+    font-size: 14px;
+}
+
+.card-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.food-price {
+    color: #333333;
+    font-family: "Peyda", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.food-rating {
+    direction: ltr;
+    color: #D99500;
+    font-family: "Peyda", sans-serif;
+    font-size: 14px;
+}
+
+.details-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #C46608;
+    color: #FFFFFF;
+    font-family: "Peyda", sans-serif;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .3s ease;
+}
+
+.details-btn:hover {
+    background-color: #A95306;
+    color: #FFFFFF;
+}
+
+@media (max-width: 575.98px) {
+    main .search-layout {
+        flex-direction: column;
+    }
+
+    main .filter-sidebar {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+    }
+
+    main .search-results {
+        flex: none;
+        width: 100%;
+    }
+
+    .search-form {
+        flex-wrap: wrap;
+    }
+
+    .search-form input[type="text"] {
+        flex-basis: 100%;
+    }
+
+    .search-button {
+        flex: 1;
+        min-height: 44px;
+    }
+
+    .results-header h2 {
+        font-size: 16px;
+    }
+
+    .restaurant-card .card-img-top {
+        height: 170px;
+    }
+}

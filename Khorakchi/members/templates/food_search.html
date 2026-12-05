@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جستجو</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.rtl.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/search.css' %}">
+</head>
+<body>
+    {% include "includes/header.html" %}
+
+    <main class="container">
+        <section class="search-section">
+            <form class="search-form" method="get">
+                <input type="text" name="q" placeholder="نام غذای مورد نظر را وارد کنید..." value="{{ request.GET.q }}">
+                <button type="submit" class="search-button">جستجو</button>
+            </form>
+            <section class="active-filters">
+                <button type="button" class="filter-tag">قیمت: کمترین <span>×</span></button>
+                <button type="button" class="filter-tag">رستوران‌های باز <span>×</span></button>
+            </section>
+        </section>
+
+        <div class="search-layout">
+            <aside class="filter-sidebar">
+                <form method="get">
+                    <input type="hidden" name="q" value="{{ request.GET.q }}">
+                    <h3 class="filter-title">فیلتر و مرتب‌سازی</h3>
+
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <input type="checkbox" name="price_enabled" value="1" {% if request.GET.price_enabled %}checked{% endif %}>
+                            قیمت غذا
+                        </label>
+                        <div class="filter-options">
+                            <label><input type="radio" name="price" value="desc" {% if request.GET.price_enabled and request.GET.price == "desc" %}checked{% endif %}> بیشترین</label>
+                            <label><input type="radio" name="price" value="asc" {% if request.GET.price_enabled and request.GET.price == "asc" %}checked{% endif %}> کمترین</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <input type="checkbox" name="food_rate_enabled" value="1" {% if request.GET.food_rate_enabled %}checked{% endif %}>
+                            امتیاز غذا
+                        </label>
+                        <div class="filter-options">
+                            <label><input type="radio" name="food_rate" value="desc" {% if request.GET.food_rate_enabled and request.GET.food_rate == "desc" %}checked{% endif %}> بیشترین</label>
+                            <label><input type="radio" name="food_rate" value="asc" {% if request.GET.food_rate_enabled and request.GET.food_rate == "asc" %}checked{% endif %}> کمترین</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <input type="checkbox" name="restaurant_rate_enabled" value="1" {% if request.GET.restaurant_rate_enabled %}checked{% endif %}>
+                            امتیاز رستوران
+                        </label>
+                        <div class="filter-options">
+                            <label><input type="radio" name="restaurant_rate" value="desc" {% if request.GET.restaurant_rate_enabled and request.GET.restaurant_rate == "desc" %}checked{% endif %}> بیشترین</label>
+                            <label><input type="radio" name="restaurant_rate" value="asc" {% if request.GET.restaurant_rate_enabled and request.GET.restaurant_rate == "asc" %}checked{% endif %}> کمترین</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group open-filter">
+                        <label class="filter-label">
+                            <input type="checkbox" name="is_open" value="true" {% if request.GET.is_open %}checked{% endif %}>
+                            فقط رستوران‌های باز
+                        </label>
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button type="submit" class="apply-filter">اعمال فیلتر</button>
+                        <a href="?q={{ request.GET.q|urlencode }}" class="clear-filter text-decoration-none">حذف فیلترها</a>
+                    </div>
+                </form>
+            </aside>
+
+            <section class="search-results">
+                <div class="results-header">
+                    <h2>جستجوی کباب کوبیده در شهر کاشان</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="restaurant-card">
+                            <img src="{% static 'images/kebab.jpg' %}" class="card-img-top" alt="کباب کوبیده">
+                            <div class="card-body">
+                                <h5 class="card-title">کباب کوبیده مخصوص</h5>
+                                <p class="restaurant-name">رستوران نمونه</p>
+                                <div class="card-info">
+                                    <span class="food-price">۲۵۰,۰۰۰ تومان</span>
+                                    <span class="food-rating">★ ۴.۸</span>
+                                </div>
+                                <a href="#" class="details-btn text-decoration-none">مشاهده جزئیات</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    {% include "includes/footer.html" %}
+</body>
+</html>
