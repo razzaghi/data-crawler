@@ -1,13 +1,18 @@
 <header class="header">
     <div class="container">
-        <div class="header-city">
-            <select name="city" class="form-select">
-                <option value="kashan">کاشان</option>
-                <option value="tehran">تهران</option>
-                <option value="isfahan">اصفهان</option>
-            </select>
-        </div>
-
+     <div class="header-city">
+    <form method="POST" action="{% url 'set_city' %}" id="city-form" >
+        {% csrf_token %}
+        <select id="city-select" name="city" class="form-select" onchange="this.form.submit()">
+            {% for city in cities %}
+                <option value="{{ city.code }}"
+                    {% if selected_city.code == city.code %}selected{% endif %}>
+                    {{ city.title }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
         <div class="header-logo">
             <h1 class="title">ترب فود</h1>
         </div>
