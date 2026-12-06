@@ -8,9 +8,10 @@
     <title>ترب فود</title>
 
     <link rel="stylesheet" href="{% static 'css/bootstrap.rtl.min.css' %}">
-   <link rel="stylesheet" href="{% static 'css/home.css' %}">
-<link rel="stylesheet" href="{% static 'css/header.css' %}">
-<link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
 </head>
 
 <body>
@@ -19,8 +20,8 @@
 
     <main class="container">
 
-        <form class="search-form">
-            <input type="text" name="food-search" placeholder="جستجوی غذا...">
+        <form class="search-form" method="get" action="{% url 'search_results' %}">
+            <input type="text" name="food" placeholder="جستجوی غذا...">
             <button type="submit">جستجو کن</button>
         </form>
 
@@ -208,5 +209,21 @@
 
     {% include "includes/footer.html" %}
 
+    <script src="{% static 'js/jquery-4.1.0.min.js' %}"></script>
+    <script src="{% static 'js/select2.min.js' %}"></script>
+    <script>
+        $(document).ready(function () {
+            $('#city-select').select2({
+                dir: "rtl",
+                width: "100%",
+                minimumResultsForSearch: 0,
+                language: {
+                    noResults: function () {
+                        return "شهری پیدا نشد";
+                    }
+                }
+            });
+        });
+    </script>
 </body>
 </html>
