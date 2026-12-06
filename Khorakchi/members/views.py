@@ -3,24 +3,16 @@ from django.core.paginator import Paginator
 
 from .models import City, MenuItem
 
-
-def search_view(request):
-    city = request.COOKIES.get("city")
-
-    if city and City.objects.filter(code=city).exists():
-        return render(request, "search.html")
-
-    cities = City.objects.all().order_by("rank")
-    return render(request, "select_city.html", {"cities": cities})
-
-
 def set_city_view(request):
     if request.method == "POST":
         city_code = request.POST.get("city")
-
         city = get_object_or_404(City, code=city_code)
 
-        response = redirect("search")
+        response = render(request, "home.html", {
+            "cities": City.objects.all().order_by("rank"),
+            "selected_city": city,
+        })
+
         response.set_cookie(
             "city",
             city.code,
@@ -30,10 +22,11 @@ def set_city_view(request):
         )
 
         return response
-    return redirect("search")
+
+    return render(request, "home.html")
 
 
-def product_view(request):
+def search_results_view(request):
     food = request.GET.get("food", "").strip()
     city = request.COOKIES.get("city")
 
@@ -78,7 +71,7 @@ def product_view(request):
 
     return render(
         request,
-        "products.html",
+        "search_results.html",
         {
             "products": products,
             "food": food,
