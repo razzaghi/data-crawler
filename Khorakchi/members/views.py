@@ -1,17 +1,25 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
+from django.utils.http import url_has_allowed_host_and_scheme
+from requests import request
+
 
 from .models import City, MenuItem
+
 
 def set_city_view(request):
     if request.method == "POST":
         city_code = request.POST.get("city")
         city = get_object_or_404(City, code=city_code)
 
-        response = render(request, "home.html", {
-            "cities": City.objects.all().order_by("rank"),
-            "selected_city": city,
-        })
+        response = redirect("home")
+
+        referer = request.META.get("HTTP_REFERER")
+        if referer and url_has_allowed_host_and_scheme(
+            referer,
+            allowed_hosts={request.get_host()},
+        ):
+            response = redirect(referer)
 
         response.set_cookie(
             "city",
@@ -23,29 +31,35 @@ def set_city_view(request):
 
         return response
 
-    return render(request, "home.html")
+    return redirect("home")
+
 
 
 def search_results_view(request):
     food = request.GET.get("food", "").strip()
-    city = request.COOKIES.get("city")
+    city_code = request.COOKIES.get("city")
 
-    if not city or not City.objects.filter(code=city).exists():
-        return redirect("search")
+    if not city_code:
+        return redirect("home")
 
-    filter_by = request.GET.get("filter_by", "")
-    sort_order = request.GET.get("sort_order", "")
+    city = get_object_or_404(City, code=city_code)
+
     category = request.GET.get("category", "")
+    price_order = request.GET.get("price_order", "")
+    rate_order = request.GET.get("rate_order", "")
+    restaurant_rate_order = request.GET.get("restaurant_rate_order", "")
 
-    if filter_by == "reset":
-        filter_by = ""
-    filter_type_list = ("price", "rate", "restaurant__rate")
-    sort_order_list = ("asc", "desc")
-    products = MenuItem.objects.filter(
-        is_active=True, restaurant__city__code=city
+    price_filter = request.GET.get("price_filter") == "1"
+    rate_filter = request.GET.get("rate_filter") == "1"
+    restaurant_rate_filter = request.GET.get("restaurant_rate_filter") == "1"
+    is_open = request.GET.get("is_open") == "true"
+
+    foods = MenuItem.objects.filter(
+        is_active=True, restaurant__city__code=city_code
     ).select_related("restaurant", "restaurant__city")
+
     categories = (
-        MenuItem.objects.filter(is_active=True, restaurant__city__code=city)
+        MenuItem.objects.filter(is_active=True, restaurant__city__code=city_code)
         .exclude(category_title="")
         .values_list("category_title", flat=True)
         .distinct()
@@ -53,35 +67,88 @@ def search_results_view(request):
     )
 
     if category:
-        products = products.filter(category_title=category)
+        foods = foods.filter(category_title=category)
     else:
-        products = products.filter(title__icontains=food)
-    if filter_by in filter_type_list and sort_order in sort_order_list:
-        sort_field = filter_by
-        if sort_order == "desc":
-            sort_field = f"-{sort_field}"
+        foods = foods.filter(title__icontains=food)
 
-        products = products.order_by(sort_field)
+    if is_open:
+        foods = foods.filter(restaurant__is_open=True)
+
+    sort_fields = []
+
+    if price_filter and price_order in ("asc", "desc"):
+        sort_fields.append("-price" if price_order == "desc" else "price")
+
+    if rate_filter and rate_order in ("asc", "desc"):
+        sort_fields.append("-rate" if rate_order == "desc" else "rate")
+
+    if restaurant_rate_filter and restaurant_rate_order in ("asc", "desc"):
+        sort_fields.append("-restaurant__rate" if restaurant_rate_order == "desc" else "restaurant__rate")
+
+    active_filters = []
+
+    def add_filter(label, *params_to_remove):
+        params = request.GET.copy()
+
+        for param in params_to_remove:
+            params.pop(param, None)
+
+        params.pop("page", None)
+
+        active_filters.append({
+            "label": label,
+            "remove_url": f"?{params.urlencode()}"
+        })
+
+    if price_filter:
+        label = "قیمت: بیشترین" if price_order == "desc" else "قیمت: کمترین" if price_order == "asc" else "قیمت غذا"
+        add_filter(label, "price_filter", "price_order")
+
+    if rate_filter:
+        label = "امتیاز غذا: بیشترین" if rate_order == "desc" else "امتیاز غذا: کمترین" if rate_order == "asc" else "امتیاز غذا"
+        add_filter(label, "rate_filter", "rate_order")
+
+    if restaurant_rate_filter:
+        label = "امتیاز رستوران: بیشترین" if restaurant_rate_order == "desc" else "امتیاز رستوران: کمترین" if restaurant_rate_order == "asc" else "امتیاز رستوران"
+        add_filter(label, "restaurant_rate_filter", "restaurant_rate_order")
+
+    if is_open:
+        add_filter("رستوران‌های باز", "is_open")
+
+    if sort_fields:
+        foods = foods.order_by(*sort_fields)
     else:
-        products = products.order_by("price", "-rate")
+        foods = foods.order_by("price", "-rate")
 
-    paginator = Paginator(products, 20)
+    paginator = Paginator(foods, 20)
     page_number = request.GET.get("page")
-    products = paginator.get_page(page_number)
+    foods = paginator.get_page(page_number)
+
+    current_page = foods.number
+    total_pages = paginator.num_pages
+    start_page = max(current_page - 2, 1)
+    end_page = min(current_page + 2, total_pages)
+    page_numbers = range(start_page, end_page + 1)
 
     return render(
         request,
         "search_results.html",
         {
-            "products": products,
+            "foods": foods,
             "food": food,
             "city": city,
-            "filter_by": filter_by,
-            "sort_order": sort_order,
             "categories": categories,
             "selected_category": category,
+            "cities": City.objects.all().order_by("rank"),
+            "selected_city": city,
+            "page_numbers": page_numbers,
+            "start_page": start_page,
+            "end_page": end_page,
+            "total_pages": total_pages,
+            "active_filters": active_filters,
         },
     )
+
 
 
 def product_detail_view(request, product_id):
@@ -91,9 +158,27 @@ def product_detail_view(request, product_id):
         is_active=True,
     )
     return render(request, "product_detail.html", {"product": product})
+
+
 def home_view(request):
-    return render(request, "home.html")
+    cities = City.objects.all().order_by("rank")
+    city_code = request.COOKIES.get("city")
+
+    selected_city = City.objects.filter(code=city_code).first()
+
+    return render(
+        request,
+        "home.html",
+        {
+            "cities": cities,
+            "selected_city": selected_city,
+        },
+    )
+
+
 def food_search_view(request):
     return render(request, "food_search.html")
+
+
 def food_detail_view(request):
     return render(request, "food_detail.html")
