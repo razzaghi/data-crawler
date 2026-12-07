@@ -377,3 +377,74 @@ main .search-results {
         height: 170px;
     }
 }
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 40px 0;
+    padding: 0 10px;
+}
+
+.custom-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    max-width: 100%;
+}
+
+.custom-pagination li a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #e8e1da;
+    border-radius: 10px;
+    color: #555;
+    background-color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.custom-pagination li a:hover {
+    color: #C46608;
+    border-color: #C46608;
+    background-color: #fff8f0;
+}
+
+.custom-pagination li a.active {
+    color: #fff;
+    background-color: #C46608;
+    border-color: #C46608;
+    font-weight: bold;
+}
+
+.custom-pagination .pagination-dots {
+    color: #999;
+    padding: 0 4px;
+}
+
+@media (max-width: 576px) {
+    .custom-pagination {
+        gap: 5px;
+    }
+
+    .custom-pagination li a {
+        min-width: 34px;
+        height: 36px;
+        padding: 0 8px;
+        font-size: 13px;
+    }
+
+    .pagination-container {
+        margin: 25px 0;
+    }
+}
