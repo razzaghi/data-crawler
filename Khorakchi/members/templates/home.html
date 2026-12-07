@@ -208,22 +208,5 @@
     </main>
 
     {% include "includes/footer.html" %}
-
-    <script src="{% static 'js/jquery-4.1.0.min.js' %}"></script>
-    <script src="{% static 'js/select2.min.js' %}"></script>
-    <script>
-        $(document).ready(function () {
-            $('#city-select').select2({
-                dir: "rtl",
-                width: "100%",
-                minimumResultsForSearch: 0,
-                language: {
-                    noResults: function () {
-                        return "شهری پیدا نشد";
-                    }
-                }
-            });
-        });
-    </script>
 </body>
 </html>
