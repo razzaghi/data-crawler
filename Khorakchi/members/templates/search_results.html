@@ -9,109 +9,147 @@
     <link rel="stylesheet" href="{% static 'css/header.css' %}">
     <link rel="stylesheet" href="{% static 'css/footer.css' %}">
     <link rel="stylesheet" href="{% static 'css/search_results.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
 </head>
 <body>
     {% include "includes/header.html" %}
-
     <main class="container">
         <section class="search-section">
             <form class="search-form" method="get">
                 <input type="text" name="food" placeholder="نام غذای مورد نظر را وارد کنید..." value="{{ request.GET.food }}">
                 <button type="submit" class="search-button">جستجو</button>
             </form>
-            <section class="active-filters">
-                <button type="button" class="filter-tag">قیمت: کمترین <span>×</span></button>
-                <button type="button" class="filter-tag">رستوران‌های باز <span>×</span></button>
-            </section>
-        </section>
-
-        <div class="search-layout">
-            <aside class="filter-sidebar">
-                <form method="get">
-                    <input type="hidden" name="food" value="{{ request.GET.food }}">
-                    <h3 class="filter-title">فیلتر و مرتب‌سازی</h3>
-
-                    <div class="filter-group">
-                        <label class="filter-label">
-                            <input type="checkbox" name="filter_by" value="price" {% if request.GET.filter_by == "price" %}checked{% endif %}>
-                            قیمت غذا
-                        </label>
-                        <div class="filter-options">
-                            <label><input type="radio" name="sort_order" value="desc" {% if request.GET.filter_by == "price" and request.GET.sort_order == "desc" %}checked{% endif %}> بیشترین</label>
-                            <label><input type="radio" name="sort_order" value="asc" {% if request.GET.filter_by == "price" and request.GET.sort_order == "asc" %}checked{% endif %}> کمترین</label>
-                        </div>
-                    </div>
-
-                    <div class="filter-group">
-                        <label class="filter-label">
-                            <input type="checkbox" name="filter_by" value="rate" {% if request.GET.filter_by == "rate" %}checked{% endif %}>
-                            امتیاز غذا
-                        </label>
-                        <div class="filter-options">
-                            <label><input type="radio" name="sort_order" value="desc" {% if request.GET.filter_by == "rate" and request.GET.sort_order == "desc" %}checked{% endif %}> بیشترین</label>
-                            <label><input type="radio" name="sort_order" value="asc" {% if request.GET.filter_by == "rate" and request.GET.sort_order == "asc" %}checked{% endif %}> کمترین</label>
-                        </div>
-                    </div>
-
-                    <div class="filter-group">
-                        <label class="filter-label">
-                            <input type="checkbox" name="filter_by" value="restaurant__rate" {% if request.GET.filter_by == "restaurant__rate" %}checked{% endif %}>
-                            امتیاز رستوران
-                        </label>
-                        <div class="filter-options">
-                            <label><input type="radio" name="sort_order" value="desc" {% if request.GET.filter_by == "restaurant__rate" and request.GET.sort_order == "desc" %}checked{% endif %}> بیشترین</label>
-                            <label><input type="radio" name="sort_order" value="asc" {% if request.GET.filter_by == "restaurant__rate" and request.GET.sort_order == "asc" %}checked{% endif %}> کمترین</label>
-                        </div>
-                    </div>
-
-                    <div class="filter-group open-filter">
-                        <label class="filter-label">
-                            <input type="checkbox" name="is_open" value="true" {% if request.GET.is_open %}checked{% endif %}>
-                            فقط رستوران‌های باز
-                        </label>
-                    </div>
-
-                    <div class="filter-buttons">
-                        <button type="submit" class="apply-filter">اعمال فیلتر</button>
-                        <a href="?food={{ request.GET.food|urlencode }}&filter_by=reset" class="clear-filter text-decoration-none">حذف فیلترها</a>
-                    </div>
-                </form>
-            </aside>
-
-           <section class="search-results">
-    <div class="results-header">
-        <h2>جستجوی {{ food }} در شهر {{ city.Title }}</h2>
-    </div>
-
-    <div class="row g-4">
-        {% for product in products %}
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="restaurant-card">
-                  <img src="{% if product.image_url %}{{ product.image_url }}{% else %}{% static 'images/food-default.jpg' %}{% endif %}"class="card-img-top"alt="{{ product.title }}">
-
-                    <div class="card-body">
-                        <h5 class="card-title">{{ product.title }}</h5>
-                        <p class="restaurant-name">{{ product.restaurant.title }}</p>
-
-                        <div class="card-info">
-                            <span class="food-price">{{ product.price }} تومان</span>
-                            <span class="food-rating">★ {{ product.rate }}</span>
-                        </div>
-
-                        <a href="{{ product.food_url }}" class="details-btn text-decoration-none">
-                            مشاهده جزئیات
-                        </a>
-                    </div>
-                </div>
-            </div>
-        {% empty %}
-            <p>غذایی با این مشخصات پیدا نشد.</p>
+          {% if active_filters %}
+    <section class="active-filters">
+        {% for filter in active_filters %}
+            <a href="{{ filter.remove_url }}" class="filter-tag text-decoration-none">
+                {{ filter.label }} <span>×</span>
+            </a>
         {% endfor %}
-    </div>
-</section>
+    </section>
+{% endif %}
+        </section>
+        <div class="search-layout">
+         
+<aside class="filter-sidebar">
+    <form method="get">
+        <input type="hidden" name="food" value="{{ food }}">
+        <h3 class="filter-title">فیلتر و مرتب‌سازی</h3>
+        <div class="filter-group">
+            <label class="filter-label">
+                <input type="checkbox" name="price_filter" value="1" {% if request.GET.price_filter == "1" %}checked{% endif %}>
+                قیمت غذا
+            </label>
+            <div class="filter-options">
+                <label><input type="radio" name="price_order" value="desc" {% if request.GET.price_order == "desc" %}checked{% endif %}> بیشترین</label>
+                <label><input type="radio" name="price_order" value="asc" {% if request.GET.price_order == "asc" %}checked{% endif %}> کمترین</label>
+            </div>
         </div>
-    </main>
+        <div class="filter-group">
+            <label class="filter-label">
+                <input type="checkbox" name="rate_filter" value="1" {% if request.GET.rate_filter == "1" %}checked{% endif %}>
+                امتیاز غذا
+            </label>
+            <div class="filter-options">
+                <label><input type="radio" name="rate_order" value="desc" {% if request.GET.rate_order == "desc" %}checked{% endif %}> بیشترین</label>
+                <label><input type="radio" name="rate_order" value="asc" {% if request.GET.rate_order == "asc" %}checked{% endif %}> کمترین</label>
+            </div>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">
+                <input type="checkbox" name="restaurant_rate_filter" value="1" {% if request.GET.restaurant_rate_filter == "1" %}checked{% endif %}>
+                امتیاز رستوران
+            </label>
+            <div class="filter-options">
+                <label><input type="radio" name="restaurant_rate_order" value="desc" {% if request.GET.restaurant_rate_order == "desc" %}checked{% endif %}> بیشترین</label>
+                <label><input type="radio" name="restaurant_rate_order" value="asc" {% if request.GET.restaurant_rate_order == "asc" %}checked{% endif %}> کمترین</label>
+            </div>
+        </div>
+        <div class="filter-group open-filter">
+            <label class="filter-label">
+                <input type="checkbox" name="is_open" value="true" {% if request.GET.is_open == "true" %}checked{% endif %}>
+                فقط رستوران‌های باز
+            </label>
+        </div>
+        <div class="filter-buttons">
+            <button type="submit" class="apply-filter">اعمال فیلتر</button>
+            <a href="?food={{ food|urlencode }}" class="clear-filter text-decoration-none">حذف فیلترها</a>
+        </div>
+    </form>
+</aside>
 
+            <section class="search-results">
+                <div class="results-header">
+                    <h2>جستجوی {{ food }} در شهر {{ city.title }}</h2>
+                </div>
+                <div class="row g-4">
+                    {% for product in foods %}
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="restaurant-card">
+                                <img src="{% if product.image_url %}{{ product.image_url }}{% else %}{% static 'images/food-default.jpg' %}{% endif %}" class="card-img-top" alt="{{ product.title }}">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ product.title }}</h5>
+                                    <p class="restaurant-name">{{ product.restaurant.title }}</p>
+                                    <div class="card-info">
+                                        <span class="food-price">{{ product.price }} تومان</span>
+                                        <span class="food-rating">★ {{ product.rate }}</span>
+                                    </div>
+                                 <a href="{% url 'food_detail' %}" class="details-btn text-decoration-none">مشاهده جزئیات</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p>غذایی با این مشخصات پیدا نشد.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+        {% if foods.has_other_pages %}
+            <nav class="pagination-container" aria-label="صفحه‌بندی">
+                <ul class="custom-pagination">
+                    {% if foods.has_previous %}
+                        <li><a href="?food={{ request.GET.food|urlencode }}&page={{ foods.previous_page_number }}">قبلی</a></li>
+                    {% endif %}
+                    {% if start_page > 1 %}
+                        <li><a href="?food={{ request.GET.food|urlencode }}&page=1">۱</a></li>
+                    {% endif %}
+                    {% if start_page > 2 %}
+                        <li class="pagination-dots">...</li>
+                    {% endif %}
+                    {% for page in page_numbers %}
+                        <li>
+                            <a href="?food={{ request.GET.food|urlencode }}&page={{ page }}" class="{% if foods.number == page %}active{% endif %}">{{ page }}</a>
+                        </li>
+                    {% endfor %}
+                    {% if end_page < total_pages|add:"-1" %}
+                        <li class="pagination-dots">...</li>
+                    {% endif %}
+                    {% if end_page < total_pages %}
+                        <li><a href="?food={{ request.GET.food|urlencode }}&page={{ total_pages }}">{{ total_pages }}</a></li>
+                    {% endif %}
+                    {% if foods.has_next %}
+                        <li><a href="?food={{ request.GET.food|urlencode }}&page={{ foods.next_page_number }}">بعدی</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    </main>
     {% include "includes/footer.html" %}
+        <script src="{% static 'js/jquery-4.1.0.min.js' %}"></script>
+    <script src="{% static 'js/select2.min.js' %}"></script>
+    <script>
+        $(document).ready(function () {
+            $('#city-select').select2({
+                dir: "rtl",
+                width: "100%",
+                minimumResultsForSearch: 0,
+                language: {
+                    noResults: function () {
+                        return "شهری پیدا نشد";
+                    }
+                }
+            });
+        });
+    </script>
 </body>
 </html>
