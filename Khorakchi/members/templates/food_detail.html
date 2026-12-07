@@ -4,52 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جزئیات غذا</title>
+    <title>{{ product.title }}</title>
     <link rel="stylesheet" href="{% static 'css/bootstrap.rtl.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/header.css' %}">
     <link rel="stylesheet" href="{% static 'css/footer.css' %}">
     <link rel="stylesheet" href="{% static 'css/food_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
 </head>
 <body>
     {% include "includes/header.html" %}
-
     <main class="container food-page">
         <section class="food-box food-detail">
             <div class="food-text">
-                <h1 class="food-title">کباب کوبیده مخصوص</h1>
-                <p class="food-description">کباب کوبیده گوشت مخلوط گوساله و گوسفندی ۱۱۰ گرمی، ۳۵۰ گرم برنج خارجی، دورچین: لیمو ترش، ترشی کلم قرمز، یک تکه گوجه کبابی</p>
+                <h1 class="food-title">{{ product.title }}</h1>
+                <p class="food-description">{{ product.description|default:"توضیحاتی برای این غذا ثبت نشده است." }}</p>
             </div>
             <div class="food-image">
-                <img src="{% static 'images/kebab.jpg' %}" alt="کباب کوبیده مخصوص">
+                <img src="{{ product.image_url|default:'/static/images/food-default.jpg' }}" alt="{{ product.title }}">
             </div>
         </section>
-
         <section class="food-box sellers">
             <h2 class="sellers-title">فروشنده‌ها</h2>
             <div class="seller-row">
-                <span class="seller-name">رستوران نمونه</span>
+                <span class="seller-name">{{ product.restaurant.title }}</span>
                 <div class="seller-action">
-                    <span class="seller-price">۲۵۰,۰۰۰ تومان</span>
-                    <a href="#" class="order-button">سفارش اینترنتی</a>
-                </div>
-            </div>
-              <div class="seller-row">
-                <span class="seller-name">رستوران نمونه</span>
-                <div class="seller-action">
-                    <span class="seller-price">۲۵۰,۰۰۰ تومان</span>
-                    <a href="#" class="order-button">سفارش اینترنتی</a>
-                </div>
-            </div>
-              <div class="seller-row">
-                <span class="seller-name">رستوران نمونه</span>
-                <div class="seller-action">
-                    <span class="seller-price">۲۵۰,۰۰۰ تومان</span>
-                    <a href="#" class="order-button">سفارش اینترنتی</a>
+                    <span class="seller-price">{{ product.price }} تومان</span>
+                    <a href="{{ product.food_url }}" class="order-button" target="_blank">سفارش اینترنتی</a>
                 </div>
             </div>
         </section>
     </main>
-
     {% include "includes/footer.html" %}
 </body>
 </html>

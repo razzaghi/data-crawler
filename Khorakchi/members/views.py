@@ -1,7 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from django.utils.http import url_has_allowed_host_and_scheme
-from requests import request
 
 
 from .models import City, MenuItem
@@ -151,14 +150,13 @@ def search_results_view(request):
 
 
 
-def product_detail_view(request, product_id):
+def food_detail_view(request, product_id):
     product = get_object_or_404(
         MenuItem.objects.select_related("restaurant", "restaurant__city"),
         id=product_id,
         is_active=True,
     )
-    return render(request, "product_detail.html", {"product": product})
-
+    return render(request, "food_detail.html", {"product": product})
 
 def home_view(request):
     cities = City.objects.all().order_by("rank")
@@ -174,11 +172,3 @@ def home_view(request):
             "selected_city": selected_city,
         },
     )
-
-
-def food_search_view(request):
-    return render(request, "food_search.html")
-
-
-def food_detail_view(request):
-    return render(request, "food_detail.html")
