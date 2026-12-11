@@ -160,15 +160,43 @@ def food_detail_view(request, product_id):
 
 def home_view(request):
     cities = City.objects.all().order_by("rank")
-    city_code = request.COOKIES.get("city")
 
+    city_code = request.COOKIES.get("city")
     selected_city = City.objects.filter(code=city_code).first()
 
-    return render(
-        request,
-        "home.html",
-        {
-            "cities": cities,
-            "selected_city": selected_city,
-        },
+    foods = MenuItem.objects.filter(
+        is_active=True,
+        restaurant__city=selected_city,
     )
+
+    categories = foods.exclude(
+        category_title__isnull=True
+    ).exclude(
+        category_title=""
+    ).values_list(
+        "category_title", flat=True
+    ).distinct()
+
+    nearby_foods = foods.filter(
+        restaurant__is_open=True
+    ).select_related(
+        "restaurant"
+    ).order_by(
+        "-restaurant__rate", "-rate"
+    )[:8]
+
+    popular_foods = foods.select_related(
+        "restaurant"
+    ).order_by(
+        "-rate"
+    )[:8]
+
+    context = {
+        "cities": cities,
+        "selected_city": selected_city,
+        "categories": categories,
+        "nearby_foods": nearby_foods,
+        "popular_foods": popular_foods,
+    }
+
+    return render(request, "home.html", context)
