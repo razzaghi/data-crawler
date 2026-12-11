@@ -17,6 +17,13 @@ class City(models.Model):
 
 
 class Restaurant(models.Model):
+    CRAWL_STATUS_CHOICES = [
+        ("pending", "در انتظار پردازش"),
+        ("processing", "در حال پردازش"),
+        ("completed", "تکمیل شده"),
+        ("failed", "ناموفق"),
+    ]
+
     id = models.BigAutoField(primary_key=True)
     source_id = models.BigIntegerField(unique=True)
     vendor_code = models.CharField(max_length=50, unique=True)
@@ -29,6 +36,19 @@ class Restaurant(models.Model):
     establishment = models.CharField(max_length=50)
     lat = models.FloatField()
     lon = models.FloatField()
+
+    crawl_status = models.CharField(
+        max_length=20,
+        choices=CRAWL_STATUS_CHOICES,
+        default="pending",
+        db_index=True,
+    )
+    crawl_error = models.TextField(blank=True)
+    last_menu_crawled_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
     last_updated = models.DateTimeField(auto_now=True)
 
