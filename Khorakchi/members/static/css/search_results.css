@@ -264,6 +264,16 @@ main .search-results {
     transition: transform .3s ease, box-shadow .3s ease;
 }
 
+.food-category {
+    display: inline-block;
+    font-size: 12px;
+    color: #C46608;
+    background-color: #fff3e5;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin: 5px 0 10px;
+}
+
 .restaurant-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, .10);
