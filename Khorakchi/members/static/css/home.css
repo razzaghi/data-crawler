@@ -1,3 +1,4 @@
+
 @font-face {
     font-family: "Lahzeh";
     src: url("../fonts/Lahzeh-Black.ttf") format("truetype");
@@ -71,16 +72,22 @@
     position: relative;
     width: 180px;
     height: 140px;
-    border-radius: 12px;
+    border-radius: 16px;
     overflow: hidden;
     cursor: pointer;
+    background-image: url("../images/category-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.food-card::before,
+.food-card::after {
+    display: none;
 }
 
 .food-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
+    display: none;
 }
 
 .food-card span {
@@ -92,15 +99,44 @@
     font-size: 18px;
     font-weight: 600;
     z-index: 1;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-}
-
-.food-card:hover img {
-    transform: scale(1.1);
 }
 
 .food-section {
     margin: 50px 0;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.section-header .section-title {
+    margin-bottom: 0;
+}
+
+.more-link {
+    color: #C46608;
+    font-family: "Peyda", sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.more-link:hover {
+    color: #FF7544;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.food-grid .restaurant-card {
+    min-width: 0;
 }
 
 .restaurant-card {
@@ -182,38 +218,9 @@
     color: #FFFFFF;
 }
 
-
-.food-slider {
-    overflow-x: auto;
-    scrollbar-width: none;
-    cursor: grab;
-    padding-bottom: 15px;
-    scroll-snap-type: x mandatory;
-}
-
-.food-slider::-webkit-scrollbar {
-    display: none;
-}
-
-.food-slider:active {
-    cursor: grabbing;
-}
-
-.food-slider-track {
-    display: flex;
-    gap: 24px;
-    direction: rtl;
-}
-
-.food-slide {
-    flex: 0 0 calc((100% - 72px) / 4);
-    min-width: 0;
-    scroll-snap-align: start;
-}
-
 @media (max-width: 991px) {
-    .food-slide {
-        flex-basis: calc((100% - 24px) / 2);
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -222,11 +229,23 @@
         margin: 35px 0;
     }
 
-    .food-slide {
-        flex-basis: 85%;
+    .section-title {
+        font-size: 28px;
+    }
+
+    .food-grid {
+        gap: 16px;
     }
 
     .restaurant-card .card-img-top {
         height: 170px;
+    }
+
+    .restaurant-card .card-body {
+        padding: 12px;
+    }
+
+    .restaurant-card .card-title {
+        font-size: 16px;
     }
 }

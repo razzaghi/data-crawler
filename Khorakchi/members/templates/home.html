@@ -6,92 +6,116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ترب فود</title>
+
     <link rel="stylesheet" href="{% static 'css/bootstrap.rtl.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
     <link rel="stylesheet" href="{% static 'css/header.css' %}">
     <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/search_results.css' %}">
     <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
 </head>
 
 <body>
+
     {% include "includes/header.html" %}
 
     <main class="container">
-        <form class="search-form" method="get" action="{% url 'search_results' %}">
-            <input type="text" name="food" placeholder="جستجوی غذا...">
-            <button type="submit">جستجو کن</button>
+
+        <form method="GET" action="{% url 'food_search' %}" class="search-form">
+            <input type="text" name="q" placeholder="دنبال چه غذایی هستید؟">
+            <button type="submit">جستجو</button>
         </form>
 
-        <div class="food-categories">
-            <h1 class="section-title">دسته بندی های غذا</h1>
+        <section class="food-categories">
+            <div class="section-header">
+                <h2 class="section-title">دسته‌بندی غذاها</h2>
+                <a href="{% url 'all_categories' %}" class="more-link">مشاهده همه</a>
+            </div>
+
             <div class="food-card-list">
-                {% for category in categories %}
-                <a href="{% url 'search_results' %}?category={{ category|urlencode }}" class="food-card">
+                {% for category in categories|slice:":6" %}
+                <a href="{% url 'food_search' %}?category={{ category|urlencode }}" class="food-card">
                     <span>{{ category }}</span>
                 </a>
                 {% empty %}
                 <p>دسته‌بندی‌ای برای نمایش وجود ندارد.</p>
                 {% endfor %}
             </div>
-        </div>
+        </section>
 
         <section class="food-section">
-            <h1 class="section-title">اطراف من</h1>
-            <div class="food-slider">
-                <div class="food-slider-track">
-                    {% for food in nearby_foods %}
-                    <div class="food-slide">
-                        <div class="card restaurant-card h-100">
-                            {% if food.image_url %}
-                            <img src="{{ food.image_url }}" class="card-img-top" alt="{{ food.title }}">
-                            {% endif %}
-                            <div class="card-body">
-                                <h5 class="card-title">{{ food.title }}</h5>
-                                <p class="restaurant-name">{{ food.restaurant.title }}</p>
-                                <div class="card-info">
-                                    <span class="food-price">{{ food.price }} تومان</span>
-                                    <span class="food-rating">★ {{ food.rate }}</span>
-                                </div>
-                                <a href="{% url 'food_detail' food.id %}" class="btn details-btn">جزئیات بیشتر</a>
-                            </div>
+            <div class="section-header">
+                <h2 class="section-title">اطراف من</h2>
+                <a href="{% url 'all_nearby_foods' %}" class="more-link">مشاهده همه</a>
+            </div>
+
+            <div class="food-grid">
+                {% for food in nearby_foods|slice:":4" %}
+                <div class="card restaurant-card h-100">
+                    <img
+                        src="{{ food.image_url|default:'/static/images/food-default.jpg' }}"
+                        class="card-img-top"
+                        alt="{{ food.title }}"
+                    >
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ food.title }}</h5>
+                        <p class="restaurant-name">{{ food.restaurant.title }}</p>
+                        <p class="food-category">{{ food.category_title }}</p>
+                        <div class="card-info">
+                            <span class="food-price">{{ food.price }} تومان</span>
+                            <span class="food-rating">★ {{ food.rate }}</span>
                         </div>
+
+                        <a href="{% url 'food_detail' food.id %}" class="btn details-btn">
+                            جزئیات بیشتر
+                        </a>
                     </div>
-                    {% empty %}
-                    <p>غذایی برای نمایش وجود ندارد.</p>
-                    {% endfor %}
                 </div>
+                {% empty %}
+                <p>غذایی برای نمایش وجود ندارد.</p>
+                {% endfor %}
             </div>
         </section>
 
         <section class="food-section">
-            <h1 class="section-title">پرسفارش ترین ها</h1>
-            <div class="food-slider">
-                <div class="food-slider-track">
-                    {% for food in popular_foods %}
-                    <div class="food-slide">
-                        <div class="card restaurant-card h-100">
-                            {% if food.image_url %}
-                            <img src="{{ food.image_url }}" class="card-img-top" alt="{{ food.title }}">
-                            {% endif %}
-                            <div class="card-body">
-                                <h5 class="card-title">{{ food.title }}</h5>
-                                <p class="restaurant-name">{{ food.restaurant.title }}</p>
-                                <div class="card-info">
-                                    <span class="food-price">{{ food.price }} تومان</span>
-                                    <span class="food-rating">★ {{ food.rate }}</span>
-                                </div>
-                               <a href="{% url 'food_detail' food.id %}" class="btn details-btn">جزئیات بیشتر</a>
-                            </div>
+            <div class="section-header">
+                <h2 class="section-title">پرسفارش‌ترین‌ها</h2>
+                <a href="{% url 'all_popular_foods' %}" class="more-link">مشاهده همه</a>
+            </div>
+
+            <div class="food-grid">
+                {% for food in popular_foods|slice:":4" %}
+                <div class="card restaurant-card h-100">
+                    <img
+                        src="{{ food.image_url|default:'/static/images/food-default.jpg' }}"
+                        class="card-img-top"
+                        alt="{{ food.title }}"
+                    >
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ food.title }}</h5>
+                        <p class="restaurant-name">{{ food.restaurant.title }}</p>
+
+                        <div class="card-info">
+                            <span class="food-price">{{ food.price }} تومان</span>
+                            <span class="food-rating">★ {{ food.rate }}</span>
                         </div>
+
+                        <a href="{% url 'food_detail' food.id %}" class="btn details-btn">
+                            جزئیات بیشتر
+                        </a>
                     </div>
-                    {% empty %}
-                    <p>غذایی برای نمایش وجود ندارد.</p>
-                    {% endfor %}
                 </div>
+                {% empty %}
+                <p>غذایی برای نمایش وجود ندارد.</p>
+                {% endfor %}
             </div>
         </section>
+
     </main>
 
     {% include "includes/footer.html" %}
+
 </body>
 </html>
