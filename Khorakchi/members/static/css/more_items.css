@@ -1,0 +1,9 @@
+.more-items-page {
+    padding-top: 35px;
+}
+
+@media (max-width: 576px) {
+    .more-items-page {
+        padding-top: 25px;
+    }
+}

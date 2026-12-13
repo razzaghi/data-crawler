@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | ترب فود</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.rtl.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/more_items.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/search_results.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+</head>
+
+<body>
+
+    {% include "includes/header.html" %}
+
+    <main class="container more-items-page">
+
+        <div class="section-header">
+            <h2 class="section-title">{{ title }}</h2>
+            <a href="{% url 'home' %}" class="more-link">
+                بازگشت به صفحه اصلی
+            </a>
+        </div>
+
+        {% if item_type == "category" %}
+
+        <div class="food-card-list">
+            {% for category in page_obj %}
+            <a href="{% url 'food_search' %}?category={{ category|urlencode }}" class="food-card">
+                <span>{{ category }}</span>
+            </a>
+            {% empty %}
+            <p>دسته‌بندی‌ای برای نمایش وجود ندارد.</p>
+            {% endfor %}
+        </div>
+
+        {% else %}
+
+        <div class="food-grid">
+            {% for food in page_obj %}
+            <div class="card restaurant-card h-100">
+
+                <img
+                    src="{{ food.image_url|default:'/static/images/food-default.jpg' }}"
+                    class="card-img-top"
+                    alt="{{ food.title }}"
+                >
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ food.title }}</h5>
+
+                    <p class="restaurant-name">
+                        {{ food.restaurant.title }}
+                    </p>
+                    <p class="food-category">{{ food.category_title }}</p>
+                    <div class="card-info">
+                        <span class="food-price">
+                            {{ food.price }} تومان
+                        </span>
+
+                        <span class="food-rating">
+                            ★ {{ food.rate }}
+                        </span>
+                    </div>
+
+                    <a href="{% url 'food_detail' food.id %}" class="btn details-btn">
+                        جزئیات بیشتر
+                    </a>
+                </div>
+
+            </div>
+            {% empty %}
+            <p>غذایی برای نمایش وجود ندارد.</p>
+            {% endfor %}
+        </div>
+
+        {% endif %}
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination-container" aria-label="صفحه‌بندی">
+    <ul class="custom-pagination">
+
+        {% if page_obj.has_previous %}
+        <li>
+            <a href="?page={{ page_obj.previous_page_number }}">قبلی</a>
+        </li>
+        {% endif %}
+
+        {% for number in page_numbers %}
+        <li>
+            <a href="?page={{ number }}"
+               class="{% if page_obj.number == number %}active{% endif %}">
+                {{ number }}
+            </a>
+        </li>
+        {% endfor %}
+
+        {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+        <li>
+            <span class="pagination-dots">...</span>
+        </li>
+        <li>
+            <a href="?page={{ page_obj.paginator.num_pages }}">
+                {{ page_obj.paginator.num_pages }}
+            </a>
+        </li>
+        {% endif %}
+
+        {% if page_obj.has_next %}
+        <li>
+            <a href="?page={{ page_obj.next_page_number }}">بعدی</a>
+        </li>
+        {% endif %}
+
+    </ul>
+</nav>
+{% endif %}
+
+
+    </main>
+
+    {% include "includes/footer.html" %}
+
+</body>
+</html>
