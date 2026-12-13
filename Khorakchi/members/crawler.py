@@ -165,7 +165,7 @@ async def get_restaurant_menu(session, restaurant):
                         f"{product['title']}-p{product['alias']}/"
                     ),
                     "category_title": (product.get("menuCategoryTitle") or "").strip(
-                        " -‌"
+                        " \t-‌.*،:!؟+%]"
                     ),
                 }
 
