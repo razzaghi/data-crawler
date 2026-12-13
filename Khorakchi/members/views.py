@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from django.utils.http import url_has_allowed_host_and_scheme
-
+from django.db.models import Max
 
 from .models import City, MenuItem
 
@@ -31,7 +31,6 @@ def set_city_view(request):
         return response
 
     return redirect("home")
-
 
 
 def search_results_view(request):
@@ -82,7 +81,11 @@ def search_results_view(request):
         sort_fields.append("-rate" if rate_order == "desc" else "rate")
 
     if restaurant_rate_filter and restaurant_rate_order in ("asc", "desc"):
-        sort_fields.append("-restaurant__rate" if restaurant_rate_order == "desc" else "restaurant__rate")
+        sort_fields.append(
+            "-restaurant__rate"
+            if restaurant_rate_order == "desc"
+            else "restaurant__rate"
+        )
 
     active_filters = []
 
@@ -94,21 +97,36 @@ def search_results_view(request):
 
         params.pop("page", None)
 
-        active_filters.append({
-            "label": label,
-            "remove_url": f"?{params.urlencode()}"
-        })
+        active_filters.append({"label": label, "remove_url": f"?{params.urlencode()}"})
 
     if price_filter:
-        label = "قیمت: بیشترین" if price_order == "desc" else "قیمت: کمترین" if price_order == "asc" else "قیمت غذا"
+        label = (
+            "قیمت: بیشترین"
+            if price_order == "desc"
+            else "قیمت: کمترین"
+            if price_order == "asc"
+            else "قیمت غذا"
+        )
         add_filter(label, "price_filter", "price_order")
 
     if rate_filter:
-        label = "امتیاز غذا: بیشترین" if rate_order == "desc" else "امتیاز غذا: کمترین" if rate_order == "asc" else "امتیاز غذا"
+        label = (
+            "امتیاز غذا: بیشترین"
+            if rate_order == "desc"
+            else "امتیاز غذا: کمترین"
+            if rate_order == "asc"
+            else "امتیاز غذا"
+        )
         add_filter(label, "rate_filter", "rate_order")
 
     if restaurant_rate_filter:
-        label = "امتیاز رستوران: بیشترین" if restaurant_rate_order == "desc" else "امتیاز رستوران: کمترین" if restaurant_rate_order == "asc" else "امتیاز رستوران"
+        label = (
+            "امتیاز رستوران: بیشترین"
+            if restaurant_rate_order == "desc"
+            else "امتیاز رستوران: کمترین"
+            if restaurant_rate_order == "asc"
+            else "امتیاز رستوران"
+        )
         add_filter(label, "restaurant_rate_filter", "restaurant_rate_order")
 
     if is_open:
@@ -149,7 +167,6 @@ def search_results_view(request):
     )
 
 
-
 def food_detail_view(request, product_id):
     product = get_object_or_404(
         MenuItem.objects.select_related("restaurant", "restaurant__city"),
@@ -157,6 +174,7 @@ def food_detail_view(request, product_id):
         is_active=True,
     )
     return render(request, "food_detail.html", {"product": product})
+
 
 def home_view(request):
     cities = City.objects.all().order_by("rank")
@@ -169,27 +187,23 @@ def home_view(request):
         restaurant__city=selected_city,
     )
 
-    categories = foods.exclude(
-        category_title__isnull=True
-    ).exclude(
-        category_title=""
-    ).values_list(
-        "category_title", flat=True
-    ).distinct()
+    categories = (
+        foods.exclude(category_title__isnull=True)
+        .exclude(category_title="")
+        .values_list("category_title", flat=True)
+        .distinct()
+        .order_by("category_title")[:6]
+    )
 
-    nearby_foods = foods.filter(
-        restaurant__is_open=True
-    ).select_related(
-        "restaurant"
-    ).order_by(
-        "-restaurant__rate", "-rate"
-    )[:8]
+    nearby_foods = (
+        foods.filter(restaurant__is_open=True, rate=10)
+        .select_related("restaurant")
+        .order_by("-restaurant__rate", "-rate")[:4]
+    )
 
-    popular_foods = foods.select_related(
-        "restaurant"
-    ).order_by(
-        "-rate"
-    )[:8]
+    popular_foods = (
+        foods.filter(rate=10).select_related("restaurant").order_by("-rate")[:4]
+    )
 
     context = {
         "cities": cities,
@@ -200,3 +214,103 @@ def home_view(request):
     }
 
     return render(request, "home.html", context)
+
+
+
+def more_items_view(request, section):
+    city_code = request.COOKIES.get("city")
+
+    if not city_code:
+        return redirect("home")
+
+    city = get_object_or_404(City, code=city_code)
+
+    if section == "categories":
+        items = (
+            MenuItem.objects.filter(
+                is_active=True,
+                restaurant__city=city,
+            )
+            .exclude(category_title__isnull=True)
+            .exclude(category_title="")
+            .values_list("category_title", flat=True)
+            .distinct()
+            .order_by("category_title")
+        )
+
+        title = "دسته‌بندی‌های غذا"
+        item_type = "category"
+
+    elif section == "nearby":
+        foods = MenuItem.objects.filter(
+            is_active=True,
+            restaurant__city=city,
+        )
+
+        max_restaurant_rate = foods.aggregate(
+            max_rate=Max("restaurant__rate")
+        )["max_rate"]
+
+        items = (
+            foods.filter(
+                restaurant__is_open=True,
+                restaurant__rate=max_restaurant_rate,
+            )
+            .select_related("restaurant")
+            .order_by("-rate")
+        )
+
+        title = "اطراف من"
+        item_type = "food"
+
+    elif section == "popular":
+        items = (
+            MenuItem.objects.filter(
+                is_active=True,
+                restaurant__city=city,
+                rate=10,
+            )
+            .select_related("restaurant")
+            .order_by("-rate")
+        )
+
+        title = "پرسفارش‌ترین‌ها"
+        item_type = "food"
+
+    else:
+        return redirect("home")
+
+    paginator = Paginator(items, 24)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    current_page = page_obj.number
+    start_page = max(current_page - 2, 1)
+    end_page = min(current_page + 2, paginator.num_pages)
+
+    return render(
+        request,
+        "more_items.html",
+        {
+            "cities": City.objects.all().order_by("rank"),
+            "selected_city": city,
+            "page_obj": page_obj,
+            "title": title,
+            "item_type": item_type,
+            "page_numbers": range(start_page, end_page + 1),
+            "start_page": start_page,
+            "end_page": end_page,
+            "total_pages": paginator.num_pages,
+        },
+    )
+
+
+def all_categories_view(request):
+    return more_items_view(request, "categories")
+
+
+def all_nearby_foods_view(request):
+    return more_items_view(request, "nearby")
+
+
+def all_popular_foods_view(request):
+    return more_items_view(request, "popular")
