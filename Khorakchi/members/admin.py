@@ -17,3 +17,13 @@ class MenuItemAdmin(admin.ModelAdmin):
     search_fields = (
         "category_title",
     )
+
+    def get_search_results(self, request, queryset, search_term):
+        queryset, use_distinct = super().get_search_results(
+            request, queryset, search_term
+        )
+
+        if search_term:
+            queryset = queryset.filter(category_title__iexact=search_term)
+
+        return queryset, use_distinct
