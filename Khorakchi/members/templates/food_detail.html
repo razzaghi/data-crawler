@@ -25,13 +25,18 @@
         </section>
         <section class="food-box sellers">
             <h2 class="sellers-title">فروشنده‌ها</h2>
-            <div class="seller-row">
-                <span class="seller-name">{{ product.restaurant.title }}</span>
-                <div class="seller-action">
-                    <span class="seller-price">{{ product.price }} تومان</span>
-                    <a href="{{ product.food_url }}" class="order-button" target="_blank">سفارش اینترنتی</a>
-                </div>
-            </div>
+          <div class="seller-row">
+    <div class="seller-info">
+        <span class="seller-name">{{ product.restaurant.title }}</span>
+        <p class="seller-address">
+            {{ product.restaurant.address|default:"آدرسی ثبت نشده است." }}
+        </p>
+    </div>
+    <div class="seller-action">
+        <span class="seller-price">{{ product.price }} تومان</span>
+        <a href="{{ product.food_url }}" class="order-button" target="_blank">سفارش اینترنتی</a>
+    </div>
+</div>
         </section>
     </main>
     {% include "includes/footer.html" %}

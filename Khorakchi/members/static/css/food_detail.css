@@ -166,3 +166,15 @@
         gap: 12px;
     }
 }
+
+.seller-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.seller-address {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
