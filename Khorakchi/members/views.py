@@ -32,7 +32,6 @@ def set_city_view(request):
 
     return redirect("home")
 
-
 def search_results_view(request):
     food = request.GET.get("food", "").strip()
     city_code = request.COOKIES.get("city")
@@ -52,8 +51,32 @@ def search_results_view(request):
     restaurant_rate_filter = request.GET.get("restaurant_rate_filter") == "1"
     is_open = request.GET.get("is_open") == "true"
 
+    errors = []
+
+    filters = [
+        (price_filter, price_order, "قیمت غذا"),
+        (rate_filter, rate_order, "امتیاز غذا"),
+        (restaurant_rate_filter, restaurant_rate_order, "امتیاز رستوران"),
+    ]
+
+    for enabled, order, label in filters:
+        if enabled and order not in ("asc", "desc"):
+            errors.append(
+                f"برای فیلتر {label} باید گزینه بیشترین یا کمترین را انتخاب کنید."
+            )
+
+    if price_filter and price_order not in ("asc", "desc"):
+        price_filter = False
+
+    if rate_filter and rate_order not in ("asc", "desc"):
+        rate_filter = False
+
+    if restaurant_rate_filter and restaurant_rate_order not in ("asc", "desc"):
+        restaurant_rate_filter = False
+
     foods = MenuItem.objects.filter(
-        is_active=True, restaurant__city__code=city_code
+        is_active=True,
+        restaurant__city__code=city_code,
     ).select_related("restaurant", "restaurant__city")
 
     categories = (
@@ -74,13 +97,13 @@ def search_results_view(request):
 
     sort_fields = []
 
-    if price_filter and price_order in ("asc", "desc"):
+    if price_filter:
         sort_fields.append("-price" if price_order == "desc" else "price")
 
-    if rate_filter and rate_order in ("asc", "desc"):
+    if rate_filter:
         sort_fields.append("-rate" if rate_order == "desc" else "rate")
 
-    if restaurant_rate_filter and restaurant_rate_order in ("asc", "desc"):
+    if restaurant_rate_filter:
         sort_fields.append(
             "-restaurant__rate"
             if restaurant_rate_order == "desc"
@@ -97,26 +120,17 @@ def search_results_view(request):
 
         params.pop("page", None)
 
-        active_filters.append({"label": label, "remove_url": f"?{params.urlencode()}"})
+        active_filters.append({
+            "label": label,
+            "remove_url": f"?{params.urlencode()}",
+        })
 
     if price_filter:
-        label = (
-            "قیمت: بیشترین"
-            if price_order == "desc"
-            else "قیمت: کمترین"
-            if price_order == "asc"
-            else "قیمت غذا"
-        )
+        label = "قیمت: بیشترین" if price_order == "desc" else "قیمت: کمترین"
         add_filter(label, "price_filter", "price_order")
 
     if rate_filter:
-        label = (
-            "امتیاز غذا: بیشترین"
-            if rate_order == "desc"
-            else "امتیاز غذا: کمترین"
-            if rate_order == "asc"
-            else "امتیاز غذا"
-        )
+        label = "امتیاز غذا: بیشترین" if rate_order == "desc" else "امتیاز غذا: کمترین"
         add_filter(label, "rate_filter", "rate_order")
 
     if restaurant_rate_filter:
@@ -124,8 +138,6 @@ def search_results_view(request):
             "امتیاز رستوران: بیشترین"
             if restaurant_rate_order == "desc"
             else "امتیاز رستوران: کمترین"
-            if restaurant_rate_order == "asc"
-            else "امتیاز رستوران"
         )
         add_filter(label, "restaurant_rate_filter", "restaurant_rate_order")
 
@@ -163,6 +175,11 @@ def search_results_view(request):
             "end_page": end_page,
             "total_pages": total_pages,
             "active_filters": active_filters,
+            "errors": errors,
+            "price_filter": price_filter,
+            "rate_filter": rate_filter,
+            "restaurant_rate_filter": restaurant_rate_filter,
+            "is_open": is_open,
         },
     )
 
@@ -216,7 +233,6 @@ def home_view(request):
     return render(request, "home.html", context)
 
 
-
 def more_items_view(request, section):
     city_code = request.COOKIES.get("city")
 
@@ -247,9 +263,9 @@ def more_items_view(request, section):
             restaurant__city=city,
         )
 
-        max_restaurant_rate = foods.aggregate(
-            max_rate=Max("restaurant__rate")
-        )["max_rate"]
+        max_restaurant_rate = foods.aggregate(max_rate=Max("restaurant__rate"))[
+            "max_rate"
+        ]
 
         items = (
             foods.filter(
