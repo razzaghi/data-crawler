@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{% static 'css/footer.css' %}">
     <link rel="stylesheet" href="{% static 'css/search_results.css' %}">
     <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dark_mode.css' %}">
 </head>
 
 <body>
@@ -22,7 +23,7 @@
     <main class="container">
 
         <form method="GET" action="{% url 'food_search' %}" class="search-form">
-            <input type="text" name="q" placeholder="دنبال چه غذایی هستید؟">
+            <input type="text" name="q" placeholder="جستجوی غذا  ...">
             <button type="submit">جستجو</button>
         </form>
 

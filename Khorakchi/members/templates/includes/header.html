@@ -1,39 +1,66 @@
 {% load static %}
 <header class="header">
     <div class="container">
-     <div class="header-city">
-    <form method="POST" action="{% url 'set_city' %}" id="city-form" >
-        {% csrf_token %}
-        <select id="city-select" name="city" class="form-select" onchange="this.form.submit()">
-            {% for city in cities %}
-                <option value="{{ city.code }}"
-                    {% if selected_city.code == city.code %}selected{% endif %}>
-                    {{ city.title }}
-                </option>
-            {% endfor %}
-        </select>
-    </form>
-</div>
+        <div class="theme-toggle">
+            <button type="button" id="theme-toggle-button" class="theme-toggle-button">
+                تغییر حالت
+            </button>
+        </div>
+
         <div class="header-logo">
-<a href="{% url 'home' %}" class="text-decoration-none">
-    <h1 class="title">ترب فود</h1>
-</a>       
- </div>
+            <a href="{% url 'home' %}" class="text-decoration-none">
+                <h1 class="title">ترب فود</h1>
+            </a>
+        </div>
+
+        <div class="header-city">
+            <form method="POST" action="{% url 'set_city' %}" id="city-form">
+                {% csrf_token %}
+                <select id="city-select" name="city" class="form-select" onchange="this.form.submit()">
+                    {% for city in cities %}
+                        <option value="{{ city.code }}"
+                            {% if selected_city.code == city.code %}selected{% endif %}>
+                            {{ city.title }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
     </div>
 </header>
-  <script src="{% static 'js/jquery-4.1.0.min.js' %}"></script>
-    <script src="{% static 'js/select2.min.js' %}"></script>
-    <script>
-        $(document).ready(function () {
-            $('#city-select').select2({
-                dir: "rtl",
-                width: "100%",
-                minimumResultsForSearch: 0,
-                language: {
-                    noResults: function () {
-                        return "شهری پیدا نشد";
-                    }
+
+<script>
+    const theme = localStorage.getItem('theme') || 'dark';
+
+    document.documentElement.setAttribute('data-theme', theme);
+
+    const themeButton = document.getElementById('theme-toggle-button');
+
+    themeButton.addEventListener('click', function () {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        document.documentElement.setAttribute('data-theme', newTheme);
+
+        localStorage.setItem('theme', newTheme);
+    });
+</script>
+
+<script src="{% static 'js/jquery-4.1.0.min.js' %}"></script>
+<script src="{% static 'js/select2.min.js' %}"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#city-select').select2({
+            dir: "rtl",
+            width: "100%",
+            minimumResultsForSearch: 0,
+            language: {
+                noResults: function () {
+                    return "شهری پیدا نشد";
                 }
-            });
+            }
         });
-    </script>
+    });
+</script>

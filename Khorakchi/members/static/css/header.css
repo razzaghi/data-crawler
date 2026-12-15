@@ -31,6 +31,16 @@
     align-items: center;
     padding-top: 20px;
     padding-bottom: 20px;
+    direction: rtl;
+}
+
+.header-city,
+.header-logo,
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    grid-row: 1;
 }
 
 .header-city {
@@ -43,10 +53,16 @@
     justify-self: center;
 }
 
+.theme-toggle {
+    grid-column: 3;
+    justify-self: end;
+}
+
 .title {
     font-family: "Lahzeh", sans-serif;
     font-size: 28px;
-    margin: 5px 0;
+    margin: 0;
+    line-height: 1;
     color: #C46608;
     text-align: center;
 }
@@ -93,6 +109,8 @@
 .header-city .select2-container {
     width: 220px !important;
     font-family: "Peyda";
+    margin: 0;
+    vertical-align: middle;
 }
 
 .header-city .select2-container--default .select2-selection--single {
@@ -143,4 +161,27 @@
 
 .select2-container--default .select2-selection--single:focus {
     border-color: #C46608;
+}
+
+.theme-toggle-button {
+    background-color: #C46608;
+    color: #FFFFFF;
+    border: 1px solid #C46608;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: "Peyda";
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.theme-toggle-button:hover {
+    background-color: #A65305;
+    border-color: #A65305;
+}
+
+.theme-toggle-button:focus {
+    outline: none;
+    box-shadow: none;
 }

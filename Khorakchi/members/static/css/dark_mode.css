@@ -1,0 +1,254 @@
+[data-theme="dark"] body {
+    background-color: #121212;
+    color: #F5F5F5;
+}
+
+[data-theme="dark"] .header,
+[data-theme="dark"] .footer {
+    background-color: #1E1E1E;
+    border-color: #383838;
+}
+
+[data-theme="dark"] .search-section,
+[data-theme="dark"] .search-form {
+    background-color: #121212;
+    border-color: #121212;
+    box-shadow: none;
+}
+
+[data-theme="dark"] .filter-sidebar,
+[data-theme="dark"] .food-box,
+[data-theme="dark"] .food-detail,
+[data-theme="dark"] .food-card,
+[data-theme="dark"] .restaurant-card,
+[data-theme="dark"] .seller-row {
+    background-color: #242424;
+    border-color: #383838;
+}
+
+[data-theme="dark"] .header-city select,
+[data-theme="dark"] .search-form input,
+[data-theme="dark"] .search-form select {
+    background-color: #1E1E1E;
+    color: #F5F5F5;
+    border-color: #383838;
+}
+
+[data-theme="dark"] .search-form input::placeholder {
+    color: #A0A0A0;
+}
+
+[data-theme="dark"] .search-form input:focus,
+[data-theme="dark"] .search-form select:focus {
+    background-color: #1E1E1E;
+    color: #FFFFFF;
+    border-color: #C46608;
+    outline: none;
+    box-shadow: none;
+}
+
+[data-theme="dark"] .section-title,
+[data-theme="dark"] .food-title,
+[data-theme="dark"] .food-card .food-title,
+[data-theme="dark"] .food-card h3,
+[data-theme="dark"] .food-card h4,
+[data-theme="dark"] .restaurant-card .card-title,
+[data-theme="dark"] .sellers-title,
+[data-theme="dark"] .filter-title,
+[data-theme="dark"] .results-header,
+[data-theme="dark"] .results-header h1,
+[data-theme="dark"] .results-header h2,
+[data-theme="dark"] .results-header h3,
+[data-theme="dark"] .restaurant-name,
+[data-theme="dark"] .seller-name,
+[data-theme="dark"] .footer-text,
+[data-theme="dark"] .footer-bottom,
+[data-theme="dark"] .food-description,
+[data-theme="dark"] .seller-address,
+[data-theme="dark"] .filter-label,
+[data-theme="dark"] .filter-options {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .food-price,
+[data-theme="dark"] .seller-price {
+    color: #F5F5F5;
+}
+
+[data-theme="dark"] .food-category,
+[data-theme="dark"] .filter-tag {
+    background-color: #383838;
+    color: #F5F5F5;
+}
+
+[data-theme="dark"] .filter-group {
+    border-color: #383838;
+}
+
+[data-theme="dark"] .filter-options label {
+    color: #F5F5F5;
+}
+
+[data-theme="dark"] .filter-options input[type="checkbox"],
+[data-theme="dark"] .filter-options input[type="radio"] {
+    accent-color: #C46608;
+}
+
+[data-theme="dark"] .clear-filter,
+[data-theme="dark"] .clear-filter a,
+[data-theme="dark"] a.clear-filter {
+    color: #FFFFFF;
+    background-color: #383838;
+    border-color: #383838;
+}
+
+[data-theme="dark"] .clear-filter:hover,
+[data-theme="dark"] .clear-filter a:hover,
+[data-theme="dark"] a.clear-filter:hover {
+    color: #FFFFFF;
+    background-color: #C46608;
+    border-color: #C46608;
+}
+
+[data-theme="dark"] .pagination {
+    color: #F5F5F5;
+}
+
+[data-theme="dark"] .pagination a,
+[data-theme="dark"] .pagination span,
+[data-theme="dark"] .pagination .page-link {
+    background-color: #242424;
+    color: #FFFFFF;
+    border-color: #383838;
+}
+
+[data-theme="dark"] .pagination .active,
+[data-theme="dark"] .pagination .page-item.active .page-link {
+    background-color: #C46608;
+    color: #FFFFFF;
+    border-color: #C46608;
+}
+
+[data-theme="dark"] .pagination .page-item.disabled .page-link {
+    background-color: #1E1E1E;
+    color: #777777;
+    border-color: #383838;
+}
+
+[data-theme="dark"] .pagination-container {
+    background-color: transparent;
+}
+
+[data-theme="dark"] .custom-pagination {
+    background-color: transparent;
+}
+
+[data-theme="dark"] .custom-pagination li a {
+    background-color: #242424;
+    color: #FFFFFF;
+    border-color: #383838;
+}
+
+[data-theme="dark"] .custom-pagination li a:hover {
+    background-color: #383838;
+    color: #FFFFFF;
+    border-color: #C46608;
+}
+
+[data-theme="dark"] .custom-pagination li a.active {
+    background-color: #C46608;
+    color: #FFFFFF;
+    border-color: #C46608;
+}
+
+[data-theme="dark"] .custom-pagination .pagination-dots {
+    color: #FFFFFF;
+    background-color: transparent;
+}
+
+[data-theme="dark"] .custom-pagination li {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .food-page {
+    background-color: #121212;
+}
+
+[data-theme="dark"] .food-image {
+    border-color: #383838;
+}
+
+[data-theme="dark"] .title {
+    color: #C46608;
+}
+
+[data-theme="dark"] .header-city .select2-container--default .select2-selection--single {
+    background-color: #242424;
+    border: 1px solid #383838;
+}
+
+[data-theme="dark"] .header-city .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .header-city .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: #FFFFFF transparent transparent transparent;
+}
+
+[data-theme="dark"] .select2-dropdown {
+    background-color: #242424;
+    border-color: #383838;
+}
+
+[data-theme="dark"] .select2-search--dropdown .select2-search__field {
+    background-color: #1E1E1E;
+    color: #FFFFFF;
+    border: 1px solid #383838;
+    outline: none;
+    box-shadow: none;
+}
+
+[data-theme="dark"] .select2-container--default .select2-results__option {
+    background-color: #242424;
+    color: #F5F5F5;
+}
+
+[data-theme="dark"] .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #C46608;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .select2-container--default .select2-results__option[aria-selected="true"] {
+    background-color: #383838;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .select2-container--default .select2-selection--single:focus,
+[data-theme="dark"] .select2-container--default.select2-container--open .select2-selection--single {
+    background-color: #242424;
+    border-color: #C46608;
+    outline: none;
+    box-shadow: none;
+}
+[data-theme="dark"] .search-form input,
+[data-theme="dark"] .search-form input:hover,
+[data-theme="dark"] .search-form input:focus,
+[data-theme="dark"] .search-form input:active {
+    background-color: #1E1E1E !important;
+    color: #FFFFFF !important;
+    border-color: #C46608 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] .search-form input::placeholder {
+    color: #A0A0A0 !important;
+    opacity: 1;
+}
+
+[data-theme="dark"] .search-form input:-webkit-autofill,
+[data-theme="dark"] .search-form input:-webkit-autofill:hover,
+[data-theme="dark"] .search-form input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFFFFF !important;
+    -webkit-box-shadow: 0 0 0 1000px #1E1E1E inset !important;
+}
