@@ -5,7 +5,7 @@ import aiohttp
 from datetime import timedelta
 from django.db.models import Q
 from django.utils import timezone
-
+from members.normalization import normalize_category, normalize_product
 
 BATCH_SIZE = 100
 MAX_CONCURRENT_RESTAURANTS = 5
@@ -150,7 +150,7 @@ async def get_restaurant_menu(session, restaurant):
             for variation in variations:
                 food_item = {
                     "source_alias": str(variation["id"]),
-                    "title": product["title"],
+                    "title": normalize_product(product["title"]),
                     "description": (product.get("description") or "").strip(),
                     "price": variation["price"],
                     "is_active": variation["active"],
@@ -164,8 +164,8 @@ async def get_restaurant_menu(session, restaurant):
                         f"{restaurant.vendor_code}/product/"
                         f"{product['title']}-p{product['alias']}/"
                     ),
-                    "category_title": (product.get("menuCategoryTitle") or "").strip(
-                        " \t-‌.*،:!؟+%]"
+                    "category_title": normalize_category(
+                        product.get("menuCategoryTitle")
                     ),
                 }
 
