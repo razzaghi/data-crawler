@@ -1,6 +1,7 @@
+import re
 from pathlib import Path
-
-BLACKLIST_FILE = Path(__file__).parent / "blacklist.txt"
+from members.normalization import normalize_text
+BLACKLIST_FILE = Path(__file__).parent / "blacklist-keyword.txt"
 
 
 def get_blacklist():
@@ -15,4 +16,14 @@ def is_blacklisted(category_title):
     if not category_title:
         return False
 
-    return category_title.strip() in get_blacklist()
+    category_title = normalize_text(category_title)
+
+    for keyword in get_blacklist():
+        keyword = normalize_text(keyword)
+
+        pattern = rf"(?<!\w){re.escape(keyword)}(?!\w)"
+
+        if re.search(pattern, category_title):
+            return True
+
+    return False
