@@ -1,148 +1,323 @@
 # TorobFood — Restaurant and Menu Data Crawler
 
-TorobFood is a Django web application for browsing restaurant menus and food items by city. Its data model includes cities, restaurants, and menu items, while a Celery task is configured to run an asynchronous Snappfood crawl once every 24 hours.
+TorobFood is a Django-based web application for discovering restaurant menus and food items from Snappfood. Users can browse food items by city, search menus, explore food categories, and view restaurant and food details.
 
-> This README documents the repository at [`razzaghi/data-crawler`](https://github.com/razzaghi/data-crawler). The GitHub repository currently has no README of its own. The checked-out workspace where this companion file is being created is a separate project.
+The project includes an asynchronous data crawler built with Python, Django, Celery, and PostgreSQL. It collects restaurant and menu information from Snappfood, processes the results, and stores them in a structured database.
 
 ## Features
 
-- Choose a city and browse menu items available there.
-- Search menu items and browse by category.
-- Filter results by food price, food rating, restaurant rating, and restaurant open status.
-- View popular foods, nearby/open restaurant offerings, and individual food details.
-- Manage city, restaurant, and menu item records through Django Admin.
-- Schedule the `members.tasks.crawl_snappfood` task through Celery Beat every 24 hours.
+### Website
 
-The crawler task calls `run_async_crawler()` from `members.crawler`. Check that module for the crawl implementation, external service requirements, and any applicable usage terms before running it.
+- Select a city and browse available food items.
+- Search for food items across restaurant menus.
+- Browse food items by category.
+- View popular food items.
+- Explore nearby restaurant offerings.
+- View individual food details.
+- Display restaurant ratings and food ratings.
+- Filter and browse food items based on available information.
+- Manage cities, restaurants, and menu items through Django Admin.
 
-## Technology
+### Data crawler
 
-- Python and Django (the project settings specify Django 6.1.2)
-- PostgreSQL
-- Celery and Redis (configured as the task broker)
-- Django templates for the website pages
+- Retrieve city information from Snappfood.
+- Collect restaurant information and menu items.
+- Process restaurant menus asynchronously using Celery.
+- Limit concurrent restaurant processing to reduce request pressure.
+- Process menu items in batches.
+- Update existing records instead of creating duplicates.
+- Preserve previously collected menu data when a menu request fails.
+- Mark menu items as inactive when they are no longer present in a successfully retrieved menu.
+- Track restaurant crawling status and errors.
+- Filter unwanted categories and menu items using configurable keyword lists.
 
-Exact dependency pins are in `Khorakchi/requirements.txt`.
+## Technology Stack
 
-## Repository layout
+| Technology | Purpose |
+| --- | --- |
+| Python 3.14.7 | Main programming language |
+| Django 6.1.2 | Web framework |
+| PostgreSQL | Primary database |
+| Celery | Asynchronous task processing |
+| Memurai | Redis-compatible message broker on Windows |
+| aiohttp | Asynchronous HTTP requests |
+| Django Templates | Server-rendered website pages |
+| Bootstrap RTL | Responsive right-to-left interface |
+
+## Repository Structure
 
 ```text
 TorobFood/
 ├── manage.py
-├── requirements.txt
 ├── categories.txt
 ├── doubt_categories.txt
-├── Khorakchi/          # Django project settings and entry points
-└── members/            # Models, views, routes, templates, and crawler task
+├── Khorakchi/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+└── members/
+    ├── models.py
+    ├── views.py
+    ├── urls.py
+    ├── tasks.py
+    ├── crawler.py
+    ├── blacklist.txt
+    ├── templates/
+    └── static/
 ```
 
-## Setup
+The internal Django project package is still named `Khorakchi`, while the application and repository are presented under the TorobFood name.
 
-The repository does not include a complete installation guide or a documented environment-variable configuration. The steps below describe the services the current settings expect; adjust the database credentials and settings for your environment before running the app.
+## Data Models
 
-### 1. Install prerequisites
+### City
 
-- A Python version supported by the pinned packages in `requirements.txt`.
-- PostgreSQL, with a database available to the app. The current settings expect a database named `khorakchi_db` on `localhost:5432`.
-- Redis reachable at `redis://127.0.0.1:6379/0` for Celery.
+Stores city information collected from Snappfood.
 
-### 2. Install Python packages
+Main information includes:
 
-From the repository root:
+- Source identifier
+- City code
+- City title
+- Latitude and longitude
+- Ordering rank
+
+### Restaurant
+
+Stores restaurant information and crawling metadata.
+
+Main information includes:
+
+- Source and vendor identifiers
+- Restaurant name and address
+- City relationship
+- Location coordinates
+- Restaurant rating
+- Menu URL
+- Open status
+- Crawling status
+- Last successful menu crawl timestamp
+- Crawling error information
+
+Restaurant crawling statuses:
+
+- `pending`
+- `processing`
+- `completed`
+- `failed`
+
+### MenuItem
+
+Stores food items collected from restaurant menus.
+
+Main information includes:
+
+- Source alias
+- Food title
+- Description
+- Image URL
+- Price
+- Active status
+- Food rating
+- Restaurant relationship
+- Category title
+- Food URL
+
+Each menu item is uniquely identified by its source alias and restaurant, preventing duplicate records for the same food in the same restaurant.
+
+## Crawler Architecture
+
+The crawler retrieves data from Snappfood and stores it in PostgreSQL.
+
+Its main responsibilities include:
+
+1. Retrieve available city information.
+2. Collect restaurant information for the selected cities.
+3. Identify restaurants that need menu crawling.
+4. Retrieve restaurant menus asynchronously.
+5. Process and normalize menu item information.
+6. Update existing menu items or create new records.
+7. Mark previously stored items as inactive when they are missing from a successfully retrieved menu.
+8. Update restaurant crawling status and error information.
+
+### Performance and Data Integrity
+
+The crawler uses several measures to improve performance and protect existing data:
+
+- Maximum concurrent restaurant processing: `5`.
+- Menu items are processed in batches of `100`.
+- Bulk database operations use conflict-aware updates.
+- Unique constraints prevent duplicate menu items.
+- Failed menu requests do not cause previously collected menu data to be deleted.
+- Missing menu items are marked inactive only after a successful menu retrieval.
+
+### Category and Keyword Filtering
+
+The project uses keyword lists to identify unwanted menu items and categories.
+
+Relevant files include:
+
+- `categories.txt`
+- `doubt_categories.txt`
+- `members/blacklist.txt`
+
+Category titles are normalized before being stored. The filtering rules are maintained separately from the main crawling logic to make them easier to review and update.
+
+## Installation and Setup
+
+### 1. Prerequisites
+
+Make sure the following services and tools are available:
+
+- Python 3.14.7
+- PostgreSQL
+- Memurai (Redis-compatible service)
+- Git
+
+### 2. Clone the Repository
 
 ```bash
-python -m venv .venv
+git clone https://github.com/razzaghi/data-crawler.git
+cd data-crawler/Khorakchi
 ```
 
-Activate the virtual environment, then install dependencies:
+### 3. Create a Virtual Environment
 
 ```powershell
-# Windows PowerShell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
 ```
+
+### 4. Install Dependencies
 
 ```bash
-# macOS / Linux
-source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Configure the database and secrets
+### 5. Configure the Database
 
-Before running the application, configure PostgreSQL access in `Khorakchi/settings.py` (or refactor the settings to read environment variables). The checked-in settings currently contain a hard-coded Django secret key and PostgreSQL credentials, set `DEBUG = True`, and have an empty `ALLOWED_HOSTS` list. These are development defaults, **not safe production settings**. Use private secrets, disable debug mode, and configure allowed hosts for any deployment. Do not commit real credentials.
+Configure PostgreSQL connection settings in the Django settings file:
 
-### 4. Apply migrations and create an admin account
+```text
+Khorakchi/settings.py
+```
 
-From the project directory:
+Make sure PostgreSQL is running and the configured database exists.
+
+Do not expose database credentials or Django secret keys in public repositories.
+
+### 6. Apply Database Migrations
 
 ```bash
 python manage.py migrate
+```
+
+### 7. Create an Administrator
+
+```bash
 python manage.py createsuperuser
 ```
 
-The repository tree does not show committed migration files. If `migrate` reports that the `members` app has no migrations, inspect the app and create them before applying them:
+## Running the Application
 
-```bash
-python manage.py makemigrations members
-python manage.py migrate
-```
-
-### 5. Run the web application
+Start the Django development server:
 
 ```bash
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/. Django Admin is available at `/admin/` after creating a superuser.
+The website will be available at:
 
-## Run the scheduled crawler
+http://127.0.0.1:8000/
 
-The project configures a Celery Beat schedule for `members.tasks.crawl_snappfood`, using Redis as its broker. With Redis running and the project dependencies/configuration ready, open separate terminals from the project directory and start a worker and Beat scheduler:
+Django Admin:
+
+http://127.0.0.1:8000/admin/
+
+## Running the Crawler
+
+The crawler runs asynchronously through Celery.
+
+Make sure PostgreSQL and Memurai are running before starting the worker.
+
+### 1. Start the Celery Worker
+
+On Windows, use the `solo` execution pool:
 
 ```bash
-celery -A Khorakchi worker -l info
+python -m celery -A Khorakchi worker --loglevel=info --pool=solo
 ```
+
+### 2. Dispatch the Crawling Task
+
+The crawling task can be dispatched through Django's shell:
 
 ```bash
-celery -A Khorakchi beat -l info
+python manage.py shell
 ```
 
-The scheduled interval is 86,400 seconds (24 hours). Confirm the crawler implementation and its requirements in `members/crawler.py` before enabling it. Avoid running multiple Beat schedulers for the same schedule unless duplicate task dispatch is intended.
+Then:
 
-## Main application routes
+```python
+from members.tasks import crawl_snappfood
+
+crawl_snappfood.delay()
+```
+
+The task is executed by the running Celery worker.
+
+Task result storage is disabled in the current configuration.
+
+## Main Application Routes
 
 | Route | Purpose |
 | --- | --- |
 | `/` | Home page |
-| `/food-search/` | Search menu items |
-| `/search-results/` | Search results page |
-| `/food/<product_id>/` | Food item details |
-| `/set-city/` | Set the selected city |
-| `/categories/` | Browse categories |
-| `/nearby-foods/` | Browse nearby/open food listings |
-| `/popular-foods/` | Browse popular food listings |
+| `/food-search/` | Food search |
+| `/search-results/` | Search results |
+| `/food/<product_id>/` | Food details |
+| `/set-city/` | Set selected city |
+| `/categories/` | Browse food categories |
+| `/nearby-foods/` | Nearby food listings |
+| `/popular-foods/` | Popular food listings |
 | `/admin/` | Django administration |
 
-## Data model
+## City Selection
 
-- **City** — source identifier, city code/title, coordinates, and ordering rank.
-- **Restaurant** — source/vendor identifiers, address, city, rating, location, menu URL, open status, and crawl status/error timestamps.
-- **MenuItem** — source alias, title, description, image, price, category, rating, active state, food URL, and its restaurant.
+The selected city is stored in a browser cookie.
 
-## Tests and checks
+The cookie configuration includes:
 
-Run Django's checks and test suite from the project directory:
+- HTTP-only enabled
+- SameSite set to `Lax`
+- Expiration after 30 days
+
+This allows the website to remember the selected city between visits.
+
+## Development Checks
+
+Run Django's system checks:
 
 ```bash
 python manage.py check
+```
+
+Run the test suite:
+
+```bash
 python manage.py test
 ```
 
-These commands require the project's dependencies and may require a working database configuration.
+## Important Notes
 
-## Notes and limitations
+- The internal Django package is named `Khorakchi`; do not rename it without updating all related imports and configuration references.
+- Memurai must be available on the configured Redis-compatible address before running Celery.
+- The Celery worker must be running to process dispatched crawling tasks.
+- The crawler uses external Snappfood endpoints, so endpoint changes or service restrictions may affect data collection.
+- Review crawling behavior and applicable data-source terms before running large-scale collection.
+- Production deployment requires appropriate secret management, database configuration, allowed hosts, and secure settings.
 
-- The repository does not currently document a definitive supported Python version, full deployment procedure, test coverage, or crawler-specific configuration. Confirm these against the code and pinned dependencies.
-- Database settings, secret management, allowed hosts, and production security settings should be reviewed before deployment.
-- Follow the data source's terms and applicable laws when crawling or storing data.
+## Project Goal
+
+TorobFood aims to provide a structured and searchable collection of restaurant menus and food items, making food discovery easier through city-based browsing, category navigation, and reliable menu data collection.
