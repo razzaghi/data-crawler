@@ -1,6 +1,6 @@
-# Khorakchi — Restaurant and Menu Data Crawler
+# TorobFood — Restaurant and Menu Data Crawler
 
-Khorakchi is a Django web application for browsing restaurant menus and food items by city. Its data model includes cities, restaurants, and menu items, while a Celery task is configured to run an asynchronous Snappfood crawl once every 24 hours.
+TorobFood is a Django web application for browsing restaurant menus and food items by city. Its data model includes cities, restaurants, and menu items, while a Celery task is configured to run an asynchronous Snappfood crawl once every 24 hours.
 
 > This README documents the repository at [`razzaghi/data-crawler`](https://github.com/razzaghi/data-crawler). The GitHub repository currently has no README of its own. The checked-out workspace where this companion file is being created is a separate project.
 
@@ -27,7 +27,7 @@ Exact dependency pins are in `Khorakchi/requirements.txt`.
 ## Repository layout
 
 ```text
-Khorakchi/
+TorobFood/
 ├── manage.py
 ├── requirements.txt
 ├── categories.txt
@@ -42,7 +42,7 @@ The repository does not include a complete installation guide or a documented en
 
 ### 1. Install prerequisites
 
-- A Python version supported by the pinned packages in `Khorakchi/requirements.txt`.
+- A Python version supported by the pinned packages in `requirements.txt`.
 - PostgreSQL, with a database available to the app. The current settings expect a database named `khorakchi_db` on `localhost:5432`.
 - Redis reachable at `redis://127.0.0.1:6379/0` for Celery.
 
@@ -51,13 +51,12 @@ The repository does not include a complete installation guide or a documented en
 From the repository root:
 
 ```bash
-cd Khorakchi
 python -m venv .venv
 ```
 
 Activate the virtual environment, then install dependencies:
 
-```bash
+```powershell
 # Windows PowerShell
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -71,11 +70,11 @@ pip install -r requirements.txt
 
 ### 3. Configure the database and secrets
 
-Before running the application, configure PostgreSQL access in `Khorakchi/Khorakchi/settings.py` (or refactor the settings to read environment variables). The checked-in settings currently contain a hard-coded Django secret key and PostgreSQL credentials, set `DEBUG = True`, and have an empty `ALLOWED_HOSTS` list. These are development defaults, **not safe production settings**. Use private secrets, disable debug mode, and configure allowed hosts for any deployment. Do not commit real credentials.
+Before running the application, configure PostgreSQL access in `Khorakchi/settings.py` (or refactor the settings to read environment variables). The checked-in settings currently contain a hard-coded Django secret key and PostgreSQL credentials, set `DEBUG = True`, and have an empty `ALLOWED_HOSTS` list. These are development defaults, **not safe production settings**. Use private secrets, disable debug mode, and configure allowed hosts for any deployment. Do not commit real credentials.
 
 ### 4. Apply migrations and create an admin account
 
-From the `Khorakchi/` directory:
+From the project directory:
 
 ```bash
 python manage.py migrate
@@ -95,11 +94,11 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open <http://127.0.0.1:8000/>. Django Admin is available at `/admin/` after creating a superuser.
+Open http://127.0.0.1:8000/. Django Admin is available at `/admin/` after creating a superuser.
 
 ## Run the scheduled crawler
 
-The project configures a Celery Beat schedule for `members.tasks.crawl_snappfood`, using Redis as its broker. With Redis running and the project dependencies/configuration ready, open separate terminals from `Khorakchi/` and start a worker and Beat scheduler:
+The project configures a Celery Beat schedule for `members.tasks.crawl_snappfood`, using Redis as its broker. With Redis running and the project dependencies/configuration ready, open separate terminals from the project directory and start a worker and Beat scheduler:
 
 ```bash
 celery -A Khorakchi worker -l info
@@ -133,7 +132,7 @@ The scheduled interval is 86,400 seconds (24 hours). Confirm the crawler impleme
 
 ## Tests and checks
 
-Run Django's checks and test suite from `Khorakchi/`:
+Run Django's checks and test suite from the project directory:
 
 ```bash
 python manage.py check
